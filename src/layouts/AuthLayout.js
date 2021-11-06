@@ -1,5 +1,5 @@
 import { Button } from '@chakra-ui/button';
-import { Box, Container, Flex, Heading, Text } from '@chakra-ui/layout';
+import { Container, Flex, Heading, Text } from '@chakra-ui/layout';
 import Logo from '../components/ui/Logo';
 import { FaFirefoxBrowser, FaInstagram, FaTelegram } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -25,7 +25,9 @@ const buttons = [
 
 const AuthLayout = ({ children }) => {
   return (
-    <Box
+    <Flex
+      justifyContent={{ lg: 'center' }}
+      alignItems={{ lg: 'center' }}
       backgroundImage="/images/bg.jpg"
       backgroundSize="cover"
       bgColor="red.800"
@@ -35,7 +37,7 @@ const AuthLayout = ({ children }) => {
         display="flex"
         flexDir="column"
         maxW="container.sm"
-        py={{ base: 6, lg: 24 }}
+        py={{ base: 6, lg: 0 }}
         centerContent
       >
         <Flex
@@ -105,7 +107,7 @@ const AuthLayout = ({ children }) => {
             {children}
           </Flex>
         </Flex>
-        <Text fontSize="sm" color="white" mb={3}>
+        <Text fontSize="xs" color="white" textAlign="center" mb={3}>
           © {new Date().getFullYear()}{' '}
           <a
             href="https://www.sta18pknstan.com"
@@ -123,7 +125,7 @@ const AuthLayout = ({ children }) => {
           />
         </a>
       </Container>
-    </Box>
+    </Flex>
   );
 };
 

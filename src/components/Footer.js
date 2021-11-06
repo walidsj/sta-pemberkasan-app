@@ -17,7 +17,7 @@ const Footer = () => {
           Situs ini dikelola oleh Tim Huminfokom dan Tim Penempatan &
           Pemberkasan STA '18.
         </Text>
-        <Text fontSize="sm" mb={3}>
+        <Text fontSize="xs" mb={3}>
           © {new Date().getFullYear()}{' '}
           <a
             href="https://www.sta18pknstan.com"
