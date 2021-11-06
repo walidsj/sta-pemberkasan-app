@@ -1,0 +1,42 @@
+import { Image } from '@chakra-ui/image';
+import { Box, Container, Text } from '@chakra-ui/layout';
+
+const Footer = () => {
+  return (
+    <Box
+      bgColor="red.800"
+      backgroundImage="/images/bg.jpg"
+      backgroundSize="cover"
+      color="white"
+      boxShadow="lg"
+      w="full"
+      borderTopRadius="2xl"
+    >
+      <Container maxW="container.sm" py={3} fontSize="sm">
+        <Text fontSize="sm" mb={3}>
+          Situs ini dikelola oleh Tim Huminfokom dan Tim Penempatan &
+          Pemberkasan STA '18.
+        </Text>
+        <Text fontSize="sm" mb={3}>
+          © {new Date().getFullYear()}{' '}
+          <a
+            href="https://www.sta18pknstan.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <strong>STA'18</strong>
+          </a>
+          . Hak cipta dilindungi oleh Undang-Undang.
+        </Text>
+        <a href="https://www.walid.id" target="_blank" rel="noreferrer">
+          <Image
+            src="https://assets.walid.id/api/v1/svg/badges/1.svg?bgColor=ffffff"
+            height={6}
+          />
+        </a>
+      </Container>
+    </Box>
+  );
+};
+
+export default Footer;
