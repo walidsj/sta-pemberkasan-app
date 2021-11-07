@@ -9,7 +9,7 @@ const DashboardLayout = ({ children }) => {
       <Container
         minH="calc(100vh - 110px)"
         display="flex"
-        pt={32}
+        pt={{ base: 32, sm: 36 }}
         pb={10}
         flexDir="column"
         maxW="container.sm"
