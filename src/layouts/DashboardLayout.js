@@ -7,6 +7,7 @@ const DashboardLayout = ({ children }) => {
     <Box as="section" minH="100vh" bg="gray.50">
       <TopNavbar />
       <Container
+        minH="calc(100vh - 110px)"
         display="flex"
         pt={36}
         pb={10}

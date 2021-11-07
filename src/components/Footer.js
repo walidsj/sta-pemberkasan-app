@@ -10,7 +10,7 @@ const Footer = () => {
       color="white"
       boxShadow="lg"
       w="full"
-      borderTopRadius="2xl"
+      borderTopRadius="3xl"
     >
       <Container maxW="container.sm" py={3} fontSize="sm">
         <Text fontSize="sm" mb={3}>

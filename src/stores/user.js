@@ -11,7 +11,7 @@ export const userState = atom({
     : '',
 });
 
-export const userAgencyState = atom({
-  key: 'userAgencyState',
-  default: '',
+export const userSurveyAgencyState = atom({
+  key: 'userSurveyAgencyState',
+  default: localStorage.getItem('survey') || '',
 });
