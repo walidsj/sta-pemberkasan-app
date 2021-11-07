@@ -22,6 +22,15 @@ import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from 'react-icons/fa';
 import Icon from '@chakra-ui/icon';
 import jwtDecode from 'jwt-decode';
 
+// validation form
+const schema = object().shape({
+  email: string()
+    .required('Alamat surel harus diisi.')
+    .email('Alamat surel tidak valid.')
+    .max(60, 'Alamat surel maksimal 60 karakter.'),
+  password: string().required('Kata sandi harus diisi.'),
+});
+
 const Login = () => {
   // get URL params redirect
   const location = useLocation();
@@ -31,15 +40,6 @@ const Login = () => {
   const setUser = useSetRecoilState(userState);
 
   const [isShow, setIsShow] = useState();
-
-  // validation form
-  const schema = object().shape({
-    email: string()
-      .required('Alamat surel harus diisi.')
-      .email('Alamat surel tidak valid.')
-      .max(60, 'Alamat surel maksimal 60 karakter.'),
-    password: string().required('Kata sandi harus diisi.'),
-  });
 
   const {
     register,
