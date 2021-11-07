@@ -11,10 +11,7 @@ function App() {
   return (
     <RecoilRoot>
       <ChakraProvider theme={theme}>
-        <Helmet
-          defaultTitle="Pemberkasan STA'18"
-          titleTemplate="%s - Pemberkasan STA'18"
-        />
+        <Helmet defaultTitle="Situs STA'18" titleTemplate="%s - Situs STA'18" />
         <Router />
       </ChakraProvider>
     </RecoilRoot>

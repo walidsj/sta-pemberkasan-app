@@ -35,7 +35,7 @@ const TopNavbar = () => {
           <Flex dir="column" as={Link} to="/" alignItems="center">
             <Logo height={8} />
             <Flex flexDir="column">
-              <Heading size="sm">Pemberkasan STA'18</Heading>
+              <Heading size="sm">Situs STA'18</Heading>
               <Text fontSize="xs">Tahun Angkatan 2018</Text>
             </Flex>
           </Flex>
