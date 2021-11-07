@@ -72,7 +72,9 @@ const Login = () => {
   return (
     <AuthLayout>
       <Helmet title="Masuk" />
+
       <Heading size="lg">Masuk</Heading>
+
       <Text mb={6}>Silakan masuk ke akun STA'18</Text>
 
       <Flex as="form" flexDir="column" onSubmit={handleSubmit(onSubmit)}>
@@ -122,6 +124,7 @@ const Login = () => {
           </Button>
         </FormControl>
       </Flex>
+
       <FormControl mt={6} mb={3} fontSize="sm">
         Belum memiliki akun? <strong>Pendaftaran telah ditutup</strong>.
       </FormControl>

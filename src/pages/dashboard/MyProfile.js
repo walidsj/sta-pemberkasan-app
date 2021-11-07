@@ -21,27 +21,31 @@ const MyProfile = () => {
   return (
     <DashboardLayout>
       <Helmet title="Data Profil" />
+
       <Alert
         status="success"
         mb={6}
         rounded="xl"
         shadow="md"
         justifyContent="space-between"
-        flexDir={{ base: 'column', lg: 'row' }}
+        flexDir={{ base: 'column', md: 'row' }}
       >
         <Text>
           Halo, <strong>{user.name}</strong>
           !
           <br />
-          Selamat atas kelulusan dan penempatannya, Anda berhasil diterima di
-          instansi:
+          Selamat atas kelulusan dan penempatannya.
+          <br />
+          Anda berhasil diterima di instansi:
           <br />
           <Text as="strong" fontSize="lg">
             {user.agency.name}
           </Text>
         </Text>
+
         <Box m={2} p={2} rounded="xl" textAlign="center" fontSize="xx-small">
           <QRCode
+            style={{ margin: '0 auto' }}
             bgColor="transparent"
             renderAs="svg"
             value={JSON.stringify({
@@ -60,9 +64,11 @@ const MyProfile = () => {
           Pindai untuk mendapatkan tautan grup.
         </Box>
       </Alert>
+
       <Heading size="md" mb={4} fontWeight="bold">
         Data Profil
       </Heading>
+
       {userInfo.map(({ icon, title, content }) => (
         <Flex
           key={title}

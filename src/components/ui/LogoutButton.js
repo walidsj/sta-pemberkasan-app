@@ -11,7 +11,6 @@ const LogoutButton = () => {
     swal({
       title: 'Anda yakin akan keluar dari akun Anda?',
       icon: 'warning',
-      buttons: true,
       dangerMode: true,
       buttons: ['Batal', 'Ya, Yakin.'],
     }).then(value => {
