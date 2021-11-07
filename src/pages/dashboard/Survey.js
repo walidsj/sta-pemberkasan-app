@@ -21,7 +21,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { userState, userSurveyState } from '../../stores/user';
 import surveyAgenciesService from '../../services/surveyAgenciesService';
-import { Table, Td, Th, Tr } from '@chakra-ui/table';
+import { Table, Tbody, Td, Th, Tr } from '@chakra-ui/table';
 
 const schema = object().shape({
   first_agency_id: string()
@@ -235,18 +235,20 @@ const SurveyForm = () => {
           Jawaban Anda:
         </Text>
         <Table variant="simple" size="sm">
-          <Tr>
-            <Th>Pilihan Pertama</Th>
-            <Td>{userSurvey.first_agency.name}</Td>
-          </Tr>
-          <Tr>
-            <Th>Pilihan Kedua</Th>
-            <Td>{userSurvey.second_agency.name}</Td>
-          </Tr>
-          <Tr>
-            <Th>Pilihan Ketiga</Th>
-            <Td>{userSurvey.third_agency.name}</Td>
-          </Tr>
+          <Tbody>
+            <Tr>
+              <Th>Pilihan Pertama</Th>
+              <Td>{userSurvey.first_agency.name}</Td>
+            </Tr>
+            <Tr>
+              <Th>Pilihan Kedua</Th>
+              <Td>{userSurvey.second_agency.name}</Td>
+            </Tr>
+            <Tr>
+              <Th>Pilihan Ketiga</Th>
+              <Td>{userSurvey.third_agency.name}</Td>
+            </Tr>
+          </Tbody>
         </Table>
       </AlertDescription>
     </Alert>
