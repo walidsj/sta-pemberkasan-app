@@ -5,6 +5,8 @@ import Login from '../pages/auth/Login';
 import ScrollToTop from '../components/ScrollToTop';
 import MyProfile from '../pages/dashboard/MyProfile';
 import Survey from '../pages/dashboard/Survey';
+import FileList from '../pages/dashboard/FileList';
+import Finalization from '../pages/dashboard/Finalization';
 
 export const Router = () => {
   return (
@@ -18,14 +20,13 @@ export const Router = () => {
         <AuthenticatedRoute
           path="/unggah-berkas"
           exact
-          children={<MyProfile />}
+          children={<FileList />}
         />
         <AuthenticatedRoute
-          path="/verifikasi-berkas"
+          path="/finalisasi"
           exact
-          children={<MyProfile />}
+          children={<Finalization />}
         />
-        <AuthenticatedRoute path="/finalisasi" exact children={<MyProfile />} />
 
         <Route>404 Not Found</Route>
       </Switch>

@@ -266,7 +266,7 @@ const Survey = () => {
         >
           <AlertIcon boxSize={10} mr={0} />
           <AlertTitle mt={4} mb={1} fontSize="lg">
-            Jawaban survei sudah disimpan
+            Jawaban survei Anda telah disimpan
           </AlertTitle>
           <AlertDescription maxWidth="sm">
             Terima kasih sudah berpartisipasi dalam survei ini.

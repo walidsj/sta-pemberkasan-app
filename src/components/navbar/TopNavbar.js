@@ -17,6 +17,7 @@ const TopNavbar = () => {
       bgColor="white"
     >
       <Box
+        boxShadow="md"
         color="white"
         bgColor="red.800"
         backgroundImage="/images/bg.jpg"
@@ -32,7 +33,7 @@ const TopNavbar = () => {
           py={1}
         >
           <Flex dir="column" as={Link} to="/" alignItems="center">
-            <Logo mb={3} height={8} />
+            <Logo height={8} />
             <Flex flexDir="column">
               <Heading size="sm">Pemberkasan STA'18</Heading>
               <Text fontSize="xs">Tahun Angkatan 2018</Text>

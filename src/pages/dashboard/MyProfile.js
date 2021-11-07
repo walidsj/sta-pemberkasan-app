@@ -4,7 +4,7 @@ import { useRecoilValue } from 'recoil';
 import { userState } from '../../stores/user';
 import { Box, Flex, Heading, Text } from '@chakra-ui/layout';
 import Icon from '@chakra-ui/icon';
-import { FaBriefcase, FaCreditCard, FaEnvelope, FaUser } from 'react-icons/fa';
+import { FaBriefcase, FaCreditCard, FaEnvelope } from 'react-icons/fa';
 import { Alert } from '@chakra-ui/alert';
 import QRCode from 'qrcode.react';
 
@@ -12,9 +12,8 @@ const MyProfile = () => {
   const user = useRecoilValue(userState);
 
   const userInfo = [
-    { icon: FaUser, title: 'Nama Lengkap', content: user.name },
+    { icon: FaCreditCard, title: 'No. Pokok Mahasiswa', content: user.sub },
     { icon: FaBriefcase, title: 'Program Studi', content: user.major.name },
-    { icon: FaCreditCard, title: 'NPM', content: user.sub },
     { icon: FaEnvelope, title: 'Alamat Surel', content: user.email },
   ];
 
@@ -31,16 +30,18 @@ const MyProfile = () => {
         flexDir={{ base: 'column', sm: 'row' }}
       >
         <Text>
-          Halo, <strong>{user.name}</strong>
-          !
+          <Text as="span" fontSize="lg">
+            Halo, <strong>{user.name}</strong>!
+          </Text>
           <br />
-          Selamat atas kelulusan dan penempatannya.
-          <br />
-          Anda berhasil diterima di instansi:
+          Selamat, Anda telah dinyatakan diterima di instansi (Kementerian /
+          Lembaga / Pemerintah Daerah)
           <br />
           <Text as="strong" fontSize="lg">
             {user.agency.name}
           </Text>
+          <br />
+          berdasarkan Peraturan Menteri Keuangan No. 10/PMK/2021.
         </Text>
 
         <Box m={2} p={2} rounded="xl" textAlign="center" fontSize="xx-small">
@@ -92,7 +93,7 @@ const MyProfile = () => {
         >
           administrator
         </Text>{' '}
-        jika terdapat data yang kurang tepat.
+        jika terdapat data yang tidak sesuai.
       </Text>
     </DashboardLayout>
   );
