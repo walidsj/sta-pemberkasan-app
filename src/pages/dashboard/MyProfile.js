@@ -48,17 +48,13 @@ const MyProfile = () => {
             style={{ margin: '0 auto' }}
             bgColor="transparent"
             renderAs="svg"
-            value={JSON.stringify({
-              name: user.name,
-              agency: user.agency.name,
-            })}
+            value={user.agency.group_link || user.name}
             imageSettings={{
               src: '/images/basic.png',
               x: null,
               y: null,
               height: 24,
               width: 24,
-              excavate: true,
             }}
           />
           Pindai untuk mendapatkan tautan grup.

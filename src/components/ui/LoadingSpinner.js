@@ -1,11 +1,11 @@
 import { Spinner, Flex, Text } from '@chakra-ui/react';
 
-const LoadingSpinner = ({ text }) => {
+const LoadingSpinner = props => {
   return (
-    <Flex alignItems="center">
+    <Flex alignItems="center" {...props}>
       <Spinner size="sm" />
       <Text ml={2} fontSize="sm">
-        {text}
+        {props.text}
       </Text>
     </Flex>
   );

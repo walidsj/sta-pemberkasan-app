@@ -11,7 +11,7 @@ export const userState = atom({
     : '',
 });
 
-export const userScoreState = atom({
-  key: 'userScoreState',
+export const userAgencyState = atom({
+  key: 'userAgencyState',
   default: '',
 });
