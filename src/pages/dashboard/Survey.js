@@ -35,6 +35,8 @@ const Survey = () => {
     if (!agenciesList.length) return fetchAgenciesList();
   }, [setAgenciesList, agenciesList.length]);
 
+  const [isAgree, setIsAgree] = useState(false);
+
   return (
     <DashboardLayout>
       <Helmet title="Isi Survei" />
@@ -59,7 +61,7 @@ const Survey = () => {
 
         {!loading && agenciesList.length > 0 && (
           <Flex as="form" flexDir="column">
-            <FormControl my={2.5}>
+            <FormControl my={2.5} isRequired>
               <Select
                 bg="white"
                 rounded="xl"
@@ -73,7 +75,7 @@ const Survey = () => {
               </Select>
               <FormErrorMessage>error</FormErrorMessage>
             </FormControl>
-            <FormControl my={2.5}>
+            <FormControl my={2.5} isRequired>
               <Select bg="white" rounded="xl" placeholder="-- Pilihan Kedua --">
                 {agenciesList.map(({ id, name }) => (
                   <option key={id} value={id}>
@@ -83,7 +85,7 @@ const Survey = () => {
               </Select>
               <FormErrorMessage>error</FormErrorMessage>
             </FormControl>
-            <FormControl my={2.5}>
+            <FormControl my={2.5} isRequired>
               <Select
                 bg="white"
                 rounded="xl"
@@ -98,7 +100,10 @@ const Survey = () => {
               <FormErrorMessage>error</FormErrorMessage>
             </FormControl>
             <FormControl my={2.5}>
-              <Checkbox colorScheme="green">
+              <Checkbox
+                colorScheme="green"
+                onChange={() => setIsAgree(!isAgree)}
+              >
                 Saya telah mengisi survei ini dengan data yang sebenar-benarnya
                 saat polling penempatan Biro SDM dan saya bersedia
                 bertanggungjawab apabila di kemudian hari data yang saya isikan
@@ -112,6 +117,7 @@ const Survey = () => {
                 colorScheme="red"
                 boxShadow="lg"
                 rounded="xl"
+                disabled={!isAgree}
               >
                 Simpan
               </Button>
