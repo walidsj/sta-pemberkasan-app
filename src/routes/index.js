@@ -5,9 +5,9 @@ import Login from '../pages/auth/Login';
 import ScrollToTop from '../components/ScrollToTop';
 import MyProfile from '../pages/dashboard/MyProfile';
 import Survey from '../pages/dashboard/Survey';
-import FileList from '../pages/dashboard/FileList';
 import Finalization from '../pages/dashboard/Finalization';
 import FileUpload from '../pages/dashboard/FileUpload';
+import FilesList from '../pages/dashboard/FilesList';
 
 export const Router = () => {
   return (
@@ -21,7 +21,7 @@ export const Router = () => {
         <AuthenticatedRoute
           path="/unggah-berkas"
           exact
-          children={<FileList />}
+          children={<FilesList />}
         />
         <AuthenticatedRoute
           path="/unggah-berkas/:slug"

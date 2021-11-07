@@ -54,7 +54,7 @@ const Login = () => {
     await authService
       .login(values)
       .then(({ token }) => {
-        setUser({ ...jwtDecode(token), token });
+        setUser(token);
         localStorage.setItem('token', token);
         return router.push(
           `${redirectURI.get('redirectpath')}${

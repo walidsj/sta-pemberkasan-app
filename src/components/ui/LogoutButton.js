@@ -1,12 +1,12 @@
 import { IconButton } from '@chakra-ui/button';
 import { useSetRecoilState } from 'recoil';
-import { userState, userSurveyAgencyState } from '../../stores/user';
+import { userState, userSurveyState } from '../../stores/user';
 import { FaSignOutAlt } from 'react-icons/fa';
 import swal from 'sweetalert';
 
 const LogoutButton = () => {
   const setUserState = useSetRecoilState(userState);
-  const setUserSurveyAgencyState = useSetRecoilState(userSurveyAgencyState);
+  const setUserSurvey = useSetRecoilState(userSurveyState);
 
   const logout = async () => {
     swal({
@@ -17,8 +17,8 @@ const LogoutButton = () => {
     }).then(value => {
       if (value) {
         localStorage.clear();
-        setUserState('');
-        setUserSurveyAgencyState('');
+        setUserState(null);
+        setUserSurvey(null);
       }
     });
   };

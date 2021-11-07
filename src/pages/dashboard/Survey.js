@@ -1,6 +1,6 @@
 import DashboardLayout from '../../layouts/DashboardLayout';
 import { Helmet } from 'react-helmet';
-import { Flex, Heading, Text } from '@chakra-ui/layout';
+import { Divider, Flex, Heading, Text } from '@chakra-ui/layout';
 import {
   Alert,
   AlertDescription,
@@ -11,17 +11,17 @@ import { FormControl, FormErrorMessage } from '@chakra-ui/form-control';
 import { Select } from '@chakra-ui/select';
 import { Button } from '@chakra-ui/button';
 import { Checkbox } from '@chakra-ui/checkbox';
-import { useEffect, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRecoilState, useRecoilValue } from 'recoil';
-import { agenciesState } from '../../stores/agencies';
-import agenciesService from '../../services/agenciesService';
+import { agenciesListState } from '../../stores/agencies';
 import swal from 'sweetalert';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { object, string, ref } from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { userState, userSurveyAgencyState } from '../../stores/user';
+import { userState, userSurveyState } from '../../stores/user';
 import surveyAgenciesService from '../../services/surveyAgenciesService';
+import { Table, Td, Th, Tr } from '@chakra-ui/table';
 
 const schema = object().shape({
   first_agency_id: string()
@@ -45,45 +45,22 @@ const schema = object().shape({
 });
 
 const Survey = () => {
-  const user = useRecoilValue(userState);
+  return (
+    <DashboardLayout>
+      <Helmet title="Isi Survei" />
 
-  const [agenciesList, setAgenciesList] = useRecoilState(agenciesState);
-  const [userSurveyAgency, setUserSurveyAgency] = useRecoilState(
-    userSurveyAgencyState
+      <Suspense
+        fallback={<LoadingSpinner text="Memeriksa Jawaban Survei..." />}
+      >
+        <SurveyForm />
+      </Suspense>
+    </DashboardLayout>
   );
+};
 
-  const [loading, setLoading] = useState('');
-
-  useEffect(() => {
-    const fetchAgenciesList = async () => {
-      setLoading('Memuat Instansi...');
-      await agenciesService
-        .getAll()
-        .then(({ data }) => {
-          setAgenciesList(data);
-          setLoading('');
-        })
-        .catch(({ response }) => {
-          setLoading(response.data.message);
-          return swal('Failed', response.data.message, 'error');
-        });
-    };
-
-    const fetchUserSurveyAgency = async () => {
-      setLoading('Memeriksa Jawaban Survei...');
-      await surveyAgenciesService.me(user.token).then(({ data }) => {
-        setUserSurveyAgency(data);
-        localStorage.setItem('survey', JSON.stringify(data));
-        setLoading('');
-      });
-    };
-
-    if (!userSurveyAgency)
-      return fetchUserSurveyAgency().catch(() => {
-        setLoading('');
-        if (!agenciesList.length) fetchAgenciesList();
-      });
-  }, [setAgenciesList, userSurveyAgency, setUserSurveyAgency, user.token]);
+const SurveyForm = () => {
+  const user = useRecoilValue(userState);
+  const [userSurvey, setUserSurvey] = useRecoilState(userSurveyState);
 
   const [isAgree, setIsAgree] = useState(false);
 
@@ -107,8 +84,7 @@ const Survey = () => {
         await surveyAgenciesService
           .save(values, user.token)
           .then(({ data, message }) => {
-            setUserSurveyAgency(data);
-            localStorage.setItem('survey', JSON.stringify(data));
+            setUserSurvey(data);
             return swal('Berhasil', message, 'success');
           })
           .catch(({ response }) => {
@@ -117,164 +93,174 @@ const Survey = () => {
     });
   };
 
-  return (
-    <DashboardLayout>
-      <Helmet title="Isi Survei" />
+  if (!userSurvey)
+    return (
+      <>
+        <Heading size="md" mb={4} fontWeight="bold">
+          Isi Survei
+        </Heading>
 
-      {!userSurveyAgency && (
-        <>
-          <Heading size="md" mb={4} fontWeight="bold">
-            Isi Survei
-          </Heading>
-
-          <Alert status="warning" mb={3} rounded="xl" shadow="md">
-            <AlertIcon />
-            <Text>
-              Survei ini bersifat{' '}
-              <strong>wajib dan hanya dapat diisi satu kali</strong> sebelum
-              mengisi kelengkapan berkas.
-            </Text>
-          </Alert>
-
-          <Flex
-            direction="column"
-            bg="white"
-            shadow="md"
-            rounded="xl"
-            p={3}
-            my={2}
-          >
-            <Heading size="md">Instansi Pilihan</Heading>
-
-            <Text mb={2.5}>
-              Isi instansi pilihan Anda saat polling penempatan Biro SDM.
-            </Text>
-
-            {loading && !agenciesList.length && (
-              <LoadingSpinner text={loading} />
-            )}
-
-            {!loading && agenciesList.length > 0 && (
-              <Flex
-                as="form"
-                flexDir="column"
-                onSubmit={handleSubmit(onSubmit)}
-              >
-                <FormControl
-                  my={2.5}
-                  isRequired
-                  isInvalid={errors.first_agency_id}
-                >
-                  <Select
-                    {...register('first_agency_id')}
-                    bg="white"
-                    rounded="xl"
-                    placeholder="-- Pilihan Pertama --"
-                  >
-                    {agenciesList.map(({ id, name }) => (
-                      <option key={id} value={id}>
-                        {name}
-                      </option>
-                    ))}
-                  </Select>
-                  <FormErrorMessage>
-                    {errors.first_agency_id?.message}
-                  </FormErrorMessage>
-                </FormControl>
-                <FormControl
-                  my={2.5}
-                  isRequired
-                  isInvalid={errors.second_agency_id}
-                >
-                  <Select
-                    {...register('second_agency_id')}
-                    bg="white"
-                    rounded="xl"
-                    placeholder="-- Pilihan Kedua --"
-                  >
-                    {agenciesList.map(({ id, name }) => (
-                      <option key={id} value={id}>
-                        {name}
-                      </option>
-                    ))}
-                  </Select>
-                  <FormErrorMessage>
-                    {errors.second_agency_id?.message}
-                  </FormErrorMessage>
-                </FormControl>
-                <FormControl
-                  my={2.5}
-                  isRequired
-                  isInvalid={errors.third_agency_id}
-                >
-                  <Select
-                    {...register('third_agency_id')}
-                    bg="white"
-                    rounded="xl"
-                    placeholder="-- Pilihan Ketiga --"
-                  >
-                    {agenciesList.map(({ id, name }) => (
-                      <option key={id} value={id}>
-                        {name}
-                      </option>
-                    ))}
-                  </Select>
-                  <FormErrorMessage>
-                    {errors.third_agency_id?.message}
-                  </FormErrorMessage>
-                </FormControl>
-                <FormControl my={2.5}>
-                  <Checkbox
-                    colorScheme="green"
-                    onChange={() => setIsAgree(!isAgree)}
-                  >
-                    Saya telah mengisi survei ini dengan data yang
-                    sebenar-benarnya saat polling penempatan Biro SDM dan saya
-                    bersedia bertanggungjawab apabila di kemudian hari data yang
-                    saya isikan terbukti tidak benar.
-                  </Checkbox>
-                </FormControl>
-                <FormControl my={2.5}>
-                  <Button
-                    w="full"
-                    type="submit"
-                    colorScheme="red"
-                    boxShadow="lg"
-                    rounded="xl"
-                    disabled={!isAgree}
-                    isLoading={isSubmitting}
-                  >
-                    Simpan
-                  </Button>
-                </FormControl>
-              </Flex>
-            )}
-          </Flex>
-        </>
-      )}
-
-      {userSurveyAgency && (
-        <Alert
-          status="success"
-          variant="subtle"
-          flexDirection="column"
-          alignItems="center"
-          justifyContent="center"
-          textAlign="center"
-          rounded="xl"
-          shadow="md"
-        >
-          <AlertIcon boxSize={10} mr={0} />
-          <AlertTitle mt={4} mb={1} fontSize="lg">
-            Jawaban survei Anda telah disimpan
-          </AlertTitle>
-          <AlertDescription maxWidth="sm">
-            Terima kasih sudah berpartisipasi dalam survei ini.
-          </AlertDescription>
+        <Alert status="warning" mb={3} rounded="xl" shadow="md">
+          <AlertIcon />
+          <Text>
+            Survei ini bersifat{' '}
+            <strong>wajib dan hanya dapat diisi satu kali</strong> sebelum
+            mengisi kelengkapan berkas.
+          </Text>
         </Alert>
-      )}
-    </DashboardLayout>
+
+        <Flex
+          direction="column"
+          bg="white"
+          shadow="md"
+          rounded="xl"
+          p={3}
+          my={2}
+        >
+          <Heading size="md">Instansi Pilihan</Heading>
+
+          <Text mb={2.5}>
+            Isi instansi pilihan Anda saat polling penempatan Biro SDM.
+          </Text>
+
+          <Suspense fallback={<LoadingSpinner text="Memuat Instansi..." />}>
+            <Flex as="form" flexDir="column" onSubmit={handleSubmit(onSubmit)}>
+              <FormControl
+                my={2.5}
+                isRequired
+                isInvalid={errors.first_agency_id}
+              >
+                <Select
+                  {...register('first_agency_id')}
+                  bg="white"
+                  rounded="xl"
+                  placeholder="-- Pilihan Pertama --"
+                >
+                  <AgenciesList />
+                </Select>
+                <FormErrorMessage>
+                  {errors.first_agency_id?.message}
+                </FormErrorMessage>
+              </FormControl>
+              <FormControl
+                my={2.5}
+                isRequired
+                isInvalid={errors.second_agency_id}
+              >
+                <Select
+                  {...register('second_agency_id')}
+                  bg="white"
+                  rounded="xl"
+                  placeholder="-- Pilihan Kedua --"
+                >
+                  <AgenciesList />
+                </Select>
+                <FormErrorMessage>
+                  {errors.second_agency_id?.message}
+                </FormErrorMessage>
+              </FormControl>
+              <FormControl
+                my={2.5}
+                isRequired
+                isInvalid={errors.third_agency_id}
+              >
+                <Select
+                  {...register('third_agency_id')}
+                  bg="white"
+                  rounded="xl"
+                  placeholder="-- Pilihan Ketiga --"
+                >
+                  <AgenciesList />
+                </Select>
+                <FormErrorMessage>
+                  {errors.third_agency_id?.message}
+                </FormErrorMessage>
+              </FormControl>
+              <FormControl my={2.5}>
+                <Checkbox
+                  colorScheme="green"
+                  onChange={() => setIsAgree(!isAgree)}
+                >
+                  Saya telah mengisi survei ini dengan data yang
+                  sebenar-benarnya saat polling penempatan Biro SDM dan saya
+                  bersedia bertanggungjawab apabila di kemudian hari data yang
+                  saya isikan terbukti tidak benar.
+                </Checkbox>
+              </FormControl>
+              <FormControl my={2.5}>
+                <Button
+                  w="full"
+                  type="submit"
+                  colorScheme="red"
+                  boxShadow="lg"
+                  rounded="xl"
+                  disabled={!isAgree}
+                  isLoading={isSubmitting}
+                >
+                  Simpan
+                </Button>
+              </FormControl>
+            </Flex>
+          </Suspense>
+        </Flex>
+      </>
+    );
+
+  return (
+    <Alert
+      status="success"
+      variant="subtle"
+      flexDirection="column"
+      alignItems="center"
+      justifyContent="center"
+      textAlign="center"
+      rounded="xl"
+      shadow="md"
+    >
+      <AlertIcon boxSize={10} mr={0} />
+      <AlertTitle mt={4} mb={1} fontSize="lg">
+        Jawaban survei Anda telah disimpan
+      </AlertTitle>
+      <AlertDescription maxWidth="sm">
+        Terima kasih sudah berpartisipasi dalam survei ini.
+      </AlertDescription>
+      <Divider borderColor="green.200" my={4} />
+      <AlertDescription
+        fontSize="sm"
+        maxWidth="sm"
+        textAlign="left"
+        minW="full"
+      >
+        <Text as="strong" fontSize="md">
+          Jawaban Anda:
+        </Text>
+        <Table variant="simple" size="sm">
+          <Tr>
+            <Th>Pilihan Pertama</Th>
+            <Td>{userSurvey.first_agency.name}</Td>
+          </Tr>
+          <Tr>
+            <Th>Pilihan Kedua</Th>
+            <Td>{userSurvey.second_agency.name}</Td>
+          </Tr>
+          <Tr>
+            <Th>Pilihan Ketiga</Th>
+            <Td>{userSurvey.third_agency.name}</Td>
+          </Tr>
+        </Table>
+      </AlertDescription>
+    </Alert>
   );
+};
+
+const AgenciesList = () => {
+  const agenciesList = useRecoilValue(agenciesListState);
+
+  return agenciesList.map(({ id, name }) => (
+    <option key={id} value={id}>
+      {name}
+    </option>
+  ));
 };
 
 export default Survey;
