@@ -7,6 +7,7 @@ import MyProfile from '../pages/dashboard/MyProfile';
 import Survey from '../pages/dashboard/Survey';
 import FileList from '../pages/dashboard/FileList';
 import Finalization from '../pages/dashboard/Finalization';
+import FileUpload from '../pages/dashboard/FileUpload';
 
 export const Router = () => {
   return (
@@ -21,6 +22,11 @@ export const Router = () => {
           path="/unggah-berkas"
           exact
           children={<FileList />}
+        />
+        <AuthenticatedRoute
+          path="/unggah-berkas/:slug"
+          exact
+          children={<FileUpload />}
         />
         <AuthenticatedRoute
           path="/finalisasi"
