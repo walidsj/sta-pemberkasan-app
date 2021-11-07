@@ -28,7 +28,7 @@ const MyProfile = () => {
         rounded="xl"
         shadow="md"
         justifyContent="space-between"
-        flexDir={{ base: 'column', md: 'row' }}
+        flexDir={{ base: 'column', sm: 'row' }}
       >
         <Text>
           Halo, <strong>{user.name}</strong>
@@ -64,10 +64,6 @@ const MyProfile = () => {
           Pindai untuk mendapatkan tautan grup.
         </Box>
       </Alert>
-
-      <Heading size="md" mb={4} fontWeight="bold">
-        Data Profil
-      </Heading>
 
       {userInfo.map(({ icon, title, content }) => (
         <Flex

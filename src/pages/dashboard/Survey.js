@@ -99,10 +99,10 @@ const Survey = () => {
             </FormControl>
             <FormControl my={2.5}>
               <Checkbox colorScheme="green">
-                Saya mengisi survei dengan data yang sebenar-benarnya saat
-                polling penempatan Biro SDM dan saya bersedia bertanggungjawab
-                apabila di kemudian hari data yang saya isikan terbukti tidak
-                benar.
+                Saya telah mengisi survei ini dengan data yang sebenar-benarnya
+                saat polling penempatan Biro SDM dan saya bersedia
+                bertanggungjawab apabila di kemudian hari data yang saya isikan
+                terbukti tidak benar.
               </Checkbox>
             </FormControl>
             <FormControl my={2.5}>

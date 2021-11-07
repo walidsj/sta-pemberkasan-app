@@ -62,7 +62,7 @@ const TopNavbar = () => {
               >
                 <Icon as={FaUser} fontSize="md" />
                 <Text fontSize="xs" textAlign="center">
-                  <Text as="span" display={{ base: 'none', lg: 'inline' }}>
+                  <Text as="span" display={{ base: 'none', sm: 'inline' }}>
                     Data{' '}
                   </Text>
                   Profil
@@ -79,7 +79,7 @@ const TopNavbar = () => {
               >
                 <Icon as={FaFileAlt} fontSize="md" />
                 <Text fontSize="xs" textAlign="center">
-                  <Text as="span" display={{ base: 'none', lg: 'inline' }}>
+                  <Text as="span" display={{ base: 'none', sm: 'inline' }}>
                     Isi{' '}
                   </Text>
                   Survei
@@ -97,7 +97,7 @@ const TopNavbar = () => {
                 <Icon as={FaFileUpload} fontSize="md" />
                 <Text fontSize="xs" textAlign="center">
                   Unggah
-                  <Text as="span" display={{ base: 'none', lg: 'inline' }}>
+                  <Text as="span" display={{ base: 'none', sm: 'inline' }}>
                     {' '}
                     Berkas
                   </Text>
