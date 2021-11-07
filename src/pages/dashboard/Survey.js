@@ -97,16 +97,24 @@ const Survey = () => {
   });
 
   const onSubmit = async values => {
-    await surveyAgenciesService
-      .save(values, user.token)
-      .then(({ data, message }) => {
-        setUserSurveyAgency(data);
-        localStorage.setItem('survey', JSON.stringify(data));
-        return swal('Berhasil', message, 'success');
-      })
-      .catch(({ response }) => {
-        return swal('Failed', response.data.message, 'error');
-      });
+    swal({
+      title: 'Apakah data yang Anda isi sudah benar?',
+      icon: 'warning',
+      dangerMode: true,
+      buttons: ['Batal', 'Ya, Sudah Benar.'],
+    }).then(async value => {
+      if (value)
+        await surveyAgenciesService
+          .save(values, user.token)
+          .then(({ data, message }) => {
+            setUserSurveyAgency(data);
+            localStorage.setItem('survey', JSON.stringify(data));
+            return swal('Berhasil', message, 'success');
+          })
+          .catch(({ response }) => {
+            return swal('Failed', response.data.message, 'error');
+          });
+    });
   };
 
   return (
