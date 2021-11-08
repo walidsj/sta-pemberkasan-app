@@ -101,9 +101,9 @@ const SurveyForm = () => {
         <Alert status="warning" mb={3} rounded="xl" shadow="md">
           <AlertIcon />
           <Text>
-            Survei ini bersifat{' '}
-            <strong>wajib dan hanya dapat diisi satu kali</strong> sebelum
-            mengisi kelengkapan berkas.
+            Survei ini bersifat <strong>wajib</strong> dan{' '}
+            <strong>hanya dapat diisi satu kali</strong> sebelum mengisi
+            kelengkapan berkas.
           </Text>
         </Alert>
 
@@ -118,7 +118,8 @@ const SurveyForm = () => {
           <Heading size="md">Instansi Pilihan</Heading>
 
           <Text mb={2.5}>
-            Isi instansi pilihan Anda saat polling penempatan Biro SDM.
+            Silakan instansi pilihan Anda saat <i>polling</i> penempatan Biro
+            SDM.
           </Text>
 
           <Suspense fallback={<LoadingSpinner text="Memuat Instansi..." />}>
@@ -180,7 +181,7 @@ const SurveyForm = () => {
                   onChange={() => setIsAgree(!isAgree)}
                 >
                   Saya telah mengisi survei ini dengan data yang
-                  sebenar-benarnya saat polling penempatan Biro SDM dan saya
+                  sebenar-benarnya saat <i>polling</i> penempatan Biro SDM dan
                   bersedia bertanggungjawab apabila di kemudian hari data yang
                   saya isikan terbukti tidak benar.
                 </Checkbox>

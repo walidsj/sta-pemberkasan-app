@@ -2,10 +2,20 @@ import Logo from '../ui/Logo';
 import { Box, Container, Flex, Grid, Heading, Text } from '@chakra-ui/layout';
 import LogoutButton from '../ui/LogoutButton';
 import Icon from '@chakra-ui/icon';
-import { FaCheckSquare, FaFileAlt, FaFileUpload, FaUser } from 'react-icons/fa';
+import {
+  FaCheckSquare,
+  FaFileAlt,
+  FaFileUpload,
+  FaNewspaper,
+  FaUser,
+} from 'react-icons/fa';
 import { NavLink, Link } from 'react-router-dom';
+import { userState } from '../../stores/user';
+import { useRecoilValue } from 'recoil';
 
 const TopNavbar = () => {
+  const user = useRecoilValue(userState);
+
   return (
     <Box
       boxShadow="lg"
@@ -39,7 +49,21 @@ const TopNavbar = () => {
               <Text fontSize="xs">Tahun Angkatan 2018</Text>
             </Flex>
           </Flex>
-          <Flex>
+          <Flex alignItems="center" justifyContent="end">
+            <Text textAlign="right" display={{ base: 'none', sm: 'inline' }}>
+              {user.name.split(' ').length > 1
+                ? user.name.split(' ')[0] + ' ' + user.name.split(' ')[1]
+                : user.name}
+            </Text>
+            <Text
+              fontSize="sm"
+              textAlign="right"
+              display={{ base: 'inline', sm: 'none' }}
+            >
+              {user.name.split(' ').length > 1
+                ? user.name.split(' ')[0]
+                : user.name}
+            </Text>
             <LogoutButton />
           </Flex>
         </Container>
@@ -52,7 +76,7 @@ const TopNavbar = () => {
           maxW="container.sm"
           py={2}
         >
-          <Grid w="full" templateColumns="repeat(4, 1fr)" gridGap="20px">
+          <Grid w="full" templateColumns="repeat(5, 1fr)" gridGap="20px">
             <NavLink exact to="/" activeStyle={{ color: '#822727' }}>
               <Flex
                 cursor="pointer"
@@ -84,6 +108,20 @@ const TopNavbar = () => {
                     Isi{' '}
                   </Text>
                   Survei
+                </Text>
+              </Flex>
+            </NavLink>
+            <NavLink to="/pengumuman" activeStyle={{ color: '#822727' }}>
+              <Flex
+                cursor="pointer"
+                direction="column"
+                justifyContent="center"
+                alignItems="center"
+                gridGap="4px"
+              >
+                <Icon as={FaNewspaper} fontSize="md" />
+                <Text fontSize="xs" textAlign="center">
+                  Pengumuman
                 </Text>
               </Flex>
             </NavLink>

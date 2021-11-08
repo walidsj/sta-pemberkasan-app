@@ -1,5 +1,6 @@
 import jwtDecode from 'jwt-decode';
 import { atom, selector } from 'recoil';
+import authService from '../services/authService';
 import surveyAgenciesService from '../services/surveyAgenciesService';
 
 // state untuk data user ketika login
@@ -29,6 +30,22 @@ export const userState = selector({
       localStorage.removeItem('token');
       set(userAtom, null);
     }
+  },
+});
+
+// state untuk data user lengkap
+export const userDataState = selector({
+  key: 'userDataState',
+  get: async ({ get }) => {
+    const user = get(userState);
+    let data = null;
+    try {
+      const res = await authService.me(user.token);
+      data = res.data;
+    } catch (e) {
+      console.log(e);
+    }
+    return data;
   },
 });
 

@@ -12,16 +12,7 @@ const Finalization = () => {
       </Heading>
 
       <Text fontSize="sm" my={2}>
-        Silakan menghubungi{' '}
-        <Text
-          as="a"
-          fontWeight="bold"
-          color="red.700"
-          href="https://wa.me/6285157626557"
-        >
-          administrator
-        </Text>{' '}
-        jika terdapat data yang kurang tepat.
+        Belum Tersedia.
       </Text>
     </DashboardLayout>
   );

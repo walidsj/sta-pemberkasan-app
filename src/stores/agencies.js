@@ -4,13 +4,13 @@ import agenciesService from '../services/agenciesService';
 export const agenciesListState = selector({
   key: 'agenciesListState',
   get: async () => {
-    const res = await agenciesService.getAll();
-
-    if (res.error) {
-      throw res.error;
+    let data = [];
+    try {
+      const res = await agenciesService.getAll();
+      data = res.data;
+    } catch (e) {
+      console.log(e);
     }
-
-    return res.data;
+    return data;
   },
-  default: [],
 });

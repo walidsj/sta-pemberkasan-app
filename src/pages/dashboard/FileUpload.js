@@ -1,6 +1,6 @@
 import DashboardLayout from '../../layouts/DashboardLayout';
 import { Helmet } from 'react-helmet';
-import { Heading } from '@chakra-ui/layout';
+import { Heading, Text } from '@chakra-ui/layout';
 
 const FileUpload = () => {
   return (
@@ -10,6 +10,10 @@ const FileUpload = () => {
       <Heading size="md" mb={4} fontWeight="bold">
         Unggah Berkas
       </Heading>
+
+      <Text fontSize="sm" my={2}>
+        Belum Tersedia.
+      </Text>
     </DashboardLayout>
   );
 };
