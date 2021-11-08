@@ -22,6 +22,7 @@ import {
 import { Suspense } from 'react';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { Alert, AlertIcon } from '@chakra-ui/alert';
+import { Button } from '@chakra-ui/button';
 
 const MyProfile = () => {
   const user = useRecoilValue(userState);
@@ -126,8 +127,20 @@ const UserInfo = () => {
       <Alert status="warning" mb={3} rounded="xl" shadow="md">
         <AlertIcon />
         <Text>
-          Pastikan data identitas diri Anda <strong>lengkap dan benar</strong>.
-          Jika terdapat malasuai data, silakan hubungi pengurus STA'18.
+          Silakan periksa data Anda dan mengisi formulir{' '}
+          <Button
+            as="a"
+            size="xs"
+            colorScheme="red"
+            href="https://bit.ly/KonfirmasiDataIjazahPKNSTAN"
+            target="_blank"
+            rel="noreferrer"
+          >
+            di sini
+          </Button>{' '}
+          jika data sudah benar maupun terdapat malasuai data. Pastikan data
+          identitas diri Anda <strong>lengkap</strong> dan{' '}
+          <strong>benar</strong>.
         </Text>
       </Alert>
       {userInfo.map(({ icon, title, content }) => (
