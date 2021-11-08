@@ -15,7 +15,11 @@ const Footer = () => {
       <Container maxW="container.sm" py={3} fontSize="sm">
         <Text fontSize="sm" mb={3}>
           Situs informasi dan verifikasi pemberkasan ini dikelola oleh Tim
-          Huminfokom dan Tim Penempatan & Pemberkasan STA '18.
+          Huminfokom dan Tim Penempatan & Pemberkasan STA '18.{' '}
+          <strong>
+            Sangat disarankan untuk membuka situs ini melalui <i>desktop</i>{' '}
+            dengan peramban Chrome atau Safari terbaru.
+          </strong>
         </Text>
         <Text fontSize="xs" mb={3}>
           © {new Date().getFullYear()}{' '}
