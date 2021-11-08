@@ -20,7 +20,6 @@ import swal from 'sweetalert';
 import { useState } from 'react';
 import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from 'react-icons/fa';
 import Icon from '@chakra-ui/icon';
-import jwtDecode from 'jwt-decode';
 
 // validation form
 const schema = object().shape({
@@ -55,7 +54,6 @@ const Login = () => {
       .login(values)
       .then(({ token }) => {
         setUser(token);
-        localStorage.setItem('token', token);
         return router.push(
           `${redirectURI.get('redirectpath')}${
             redirectURI.get('redirectquery')

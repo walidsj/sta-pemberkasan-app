@@ -5,25 +5,22 @@ import surveyAgenciesService from '../services/surveyAgenciesService';
 // state untuk data user ketika login
 const userAtom = atom({
   key: 'userAtom',
-  default: null,
+  default: localStorage.getItem('token')
+    ? {
+        ...jwtDecode(localStorage.getItem('token')),
+        token: localStorage.getItem('token'),
+      }
+    : null,
 });
 
 export const userState = selector({
   key: 'userState',
   get: ({ get }) => {
-    let data = get(userAtom);
-    const storage = localStorage.getItem('token')
-      ? localStorage.getItem('token')
-      : null;
-    if (storage)
-      return {
-        ...jwtDecode(storage),
-        token: storage,
-      };
-    return data;
+    return get(userAtom);
   },
   set: ({ set }, newToken) => {
     if (newToken) {
+      localStorage.setItem('token', newToken);
       set(userAtom, {
         ...jwtDecode(newToken),
         token: newToken,
@@ -38,7 +35,9 @@ export const userState = selector({
 // state untuk pengisian survey
 const userSurveyAtom = atom({
   key: 'userSurveyAtom',
-  default: null,
+  default: localStorage.getItem('survey')
+    ? JSON.parse(localStorage.getItem('survey'))
+    : null,
 });
 
 export const userSurveyState = selector({
@@ -46,11 +45,7 @@ export const userSurveyState = selector({
   get: async ({ get }) => {
     const user = get(userState);
     let data = get(userSurveyAtom);
-
-    const storage = localStorage.getItem('survey');
-
-    if (storage) return JSON.parse(storage);
-
+    if (data) return data;
     try {
       const res = await surveyAgenciesService.me(user.token);
       localStorage.setItem('survey', JSON.stringify(res.data));
@@ -58,7 +53,6 @@ export const userSurveyState = selector({
     } catch (error) {
       console.log(error);
     }
-
     return data;
   },
   set: ({ set }, newValue) => {
