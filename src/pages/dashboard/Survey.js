@@ -49,9 +49,7 @@ const Survey = () => {
     <DashboardLayout>
       <Helmet title="Isi Survei" />
 
-      <Suspense
-        fallback={<LoadingSpinner text="Memeriksa Jawaban Survei..." />}
-      >
+      <Suspense fallback={<LoadingSpinner text="Memeriksa Survei..." />}>
         <SurveyForm />
       </Suspense>
     </DashboardLayout>
