@@ -26,8 +26,8 @@ const buttons = [
 const AuthLayout = ({ children }) => {
   return (
     <Flex
-      justifyContent={{ lg: 'center' }}
-      alignItems={{ lg: 'center' }}
+      justifyContent={{ sm: 'center' }}
+      alignItems={{ sm: 'center' }}
       backgroundImage="/images/bg.jpg"
       backgroundSize="cover"
       bgColor="red.800"

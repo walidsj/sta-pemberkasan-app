@@ -8,7 +8,7 @@ export default function BackButton(props) {
     <Flex>
       <Link {...props}>
         <Flex direction="row" alignItems="center" {...props}>
-          <Icon as={FaArrowLeft} />
+          <Icon as={FaArrowLeft} color="red.800" />
           <Text ml={3}>Kembali</Text>
         </Flex>
       </Link>

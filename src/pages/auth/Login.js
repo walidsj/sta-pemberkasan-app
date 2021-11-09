@@ -102,6 +102,7 @@ const Login = () => {
                 icon={<Icon as={isShow ? FaEyeSlash : FaEye} fontSize="20px" />}
                 onClick={() => setIsShow(!isShow)}
                 bgColor="transparent"
+                rounded="full"
                 _hover={{ bgColor: 'transparent' }}
               />
             </InputRightElement>
