@@ -22,6 +22,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { userState, userSurveyState } from '../../stores/user';
 import surveyAgenciesService from '../../services/surveyAgenciesService';
 import { Table, Tbody, Td, Th, Tr } from '@chakra-ui/table';
+import { Skeleton, SkeletonText } from '@chakra-ui/skeleton';
 
 const schema = object().shape({
   first_agency_id: string()
@@ -49,7 +50,14 @@ const Survey = () => {
     <DashboardLayout>
       <Helmet title="Isi Survei" />
 
-      <Suspense fallback={<LoadingSpinner text="Memeriksa Survei..." />}>
+      <Suspense
+        fallback={
+          <>
+            <Skeleton my={2} h={5} />
+            <SkeletonText mt="4" noOfLines={4} spacing="4" />
+          </>
+        }
+      >
         <SurveyForm />
       </Suspense>
     </DashboardLayout>
@@ -122,7 +130,15 @@ const SurveyForm = () => {
             SDM.
           </Text>
 
-          <Suspense fallback={<LoadingSpinner text="Memuat Instansi..." />}>
+          <Suspense
+            fallback={
+              <>
+                <Skeleton my={2} h={4} />
+                <Skeleton my={2} h={4} />
+                <Skeleton my={2} h={4} />
+              </>
+            }
+          >
             <Flex as="form" flexDir="column" onSubmit={handleSubmit(onSubmit)}>
               <FormControl
                 my={2.5}
