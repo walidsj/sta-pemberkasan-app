@@ -15,7 +15,6 @@ import { Suspense, useState } from 'react';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { agenciesListState } from '../../stores/agencies';
 import swal from 'sweetalert';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { object, string, ref } from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
