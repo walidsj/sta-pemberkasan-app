@@ -20,9 +20,9 @@ import {
   FaVenusMars,
 } from 'react-icons/fa';
 import { Suspense } from 'react';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { Alert, AlertIcon } from '@chakra-ui/alert';
 import { Button } from '@chakra-ui/button';
+import SmallCardSkeleton from '../../components/skeletons/SmallCardSkeleton';
 
 const MyProfile = () => {
   const user = useRecoilValue(userState);
@@ -66,7 +66,15 @@ const MyProfile = () => {
         Identitas Diri
       </Heading>
 
-      <Suspense fallback={<LoadingSpinner text="Memuat Identitas..." />}>
+      <Suspense
+        fallback={
+          <>
+            <SmallCardSkeleton />
+            <SmallCardSkeleton />
+            <SmallCardSkeleton />
+          </>
+        }
+      >
         <UserInfo />
       </Suspense>
     </DashboardLayout>
@@ -143,6 +151,7 @@ const UserInfo = () => {
           <strong>benar</strong>.
         </Text>
       </Alert>
+
       {userInfo.map(({ icon, title, content }) => (
         <Flex
           key={title}

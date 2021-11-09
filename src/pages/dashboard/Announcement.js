@@ -7,6 +7,8 @@ import { Alert } from '@chakra-ui/alert';
 import QRCode from 'qrcode.react';
 
 const Announcement = () => {
+  const user = useRecoilValue(userState);
+
   return (
     <DashboardLayout>
       <Helmet title="Data Profil" />
@@ -29,17 +31,18 @@ const Announcement = () => {
       >
         <Text>
           <Text as="span" fontSize="lg">
-            Halo, <strong>{user.name}</strong>!
+            Selamat, <strong>{user.name}</strong>!
           </Text>
           <br />
-          Selamat, Anda telah dinyatakan diterima di instansi (Kementerian /
-          Lembaga / Pemerintah Daerah)
+          Anda telah dinyatakan diterima di instansi (Kementerian / Lembaga /
+          Pemerintah Daerah):
           <br />
           <Text as="strong" fontSize="lg">
-            BELUM DIUMUMKAN
+            BUMDES KALIREJO
           </Text>
           <br />
-          berdasarkan Peraturan ---.
+          berdasarkan Peraturan Sekretaris Jenderal Kementerian Keuangan No.
+          PER-XX/SJ/2021.
         </Text>
 
         <Box m={2} p={2} rounded="xl" textAlign="center" fontSize="xx-small">

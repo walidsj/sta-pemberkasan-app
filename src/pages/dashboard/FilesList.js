@@ -4,10 +4,10 @@ import { Flex, Heading, Text } from '@chakra-ui/layout';
 import { filesListState } from '../../stores/files';
 import { useRecoilValue } from 'recoil';
 import { Suspense } from 'react';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { Link } from 'react-router-dom';
 import Icon from '@chakra-ui/icon';
 import { FaFile } from 'react-icons/fa';
+import MediumCardSkeleton from '../../components/skeletons/MediumCardSkeleton';
 
 const FilesList = () => {
   return (
@@ -18,7 +18,15 @@ const FilesList = () => {
         Daftar Berkas
       </Heading>
 
-      <Suspense fallback={<LoadingSpinner text="Memuat Daftar Berkas..." />}>
+      <Suspense
+        fallback={
+          <>
+            <MediumCardSkeleton />
+            <MediumCardSkeleton />
+            <MediumCardSkeleton />
+          </>
+        }
+      >
         <ListComponent />
       </Suspense>
     </DashboardLayout>
