@@ -12,6 +12,13 @@ import HTMLReactParser from 'html-react-parser';
 import { Image } from '@chakra-ui/image';
 import FsLightbox from 'fslightbox-react';
 import { Skeleton, SkeletonText } from '@chakra-ui/skeleton';
+import {
+  Accordion,
+  AccordionButton,
+  AccordionIcon,
+  AccordionItem,
+  AccordionPanel,
+} from '@chakra-ui/accordion';
 
 const FileUpload = () => {
   const user = useRecoilValue(userState);
@@ -60,17 +67,17 @@ const FileUpload = () => {
 
       {file && (
         <>
-          <Heading size="md" mb={2} fontWeight="bold">
+          <Heading size="lg" mb={2} fontWeight="bold">
             {file.name}
           </Heading>
           <Box my={1}>
             <Badge colorScheme="yellow">{file.quantity}</Badge>
           </Box>
-          <Box>
-            <Text my={3}>{file.description}</Text>
+          <Box my={4}>{HTMLReactParser(file.description)}</Box>
+          <Box fontSize="sm" mb={4}>
             {HTMLReactParser(file.detail)}
           </Box>
-          <Text fontWeight="bold" mt={5}>
+          <Text fontWeight="bold" my={4}>
             Contoh Berkas:
           </Text>
           <Flex direction="row">
@@ -103,12 +110,45 @@ const FileUpload = () => {
               key={imageIndex}
             />
           </Flex>
-          <Heading size="md" mt={5} mb={2} fontWeight="bold">
+          <Text fontWeight="bold" my={4}>
+            FAQ {file.name}
+          </Text>
+          <Accordion allowToggle>
+            <AccordionItem>
+              <h2>
+                <AccordionButton>
+                  <Box flex="1" textAlign="left">
+                    1. Apa saja keperluan yang diperbolehkan dalam SKCK?
+                  </Box>
+                  <AccordionIcon />
+                </AccordionButton>
+              </h2>
+              <AccordionPanel pb={4}>
+                Yang diperbolehkan adalah: <br />- Pengangkatan CPNS <br />-
+                Persyaratan Pengangkatan CPNS <br />- Syarat Pelengkap
+                Pengangkatan CPNS
+              </AccordionPanel>
+            </AccordionItem>
+            <AccordionItem>
+              <h2>
+                <AccordionButton>
+                  <Box flex="1" textAlign="left">
+                    2. Apa saja pekerjaan yang diperbolehkan dalam SKCK?
+                  </Box>
+                  <AccordionIcon />
+                </AccordionButton>
+              </h2>
+              <AccordionPanel pb={4}>
+                Yang diperbolehkan adalah: <br />- Mahasiswa <br />- Mahasiswi{' '}
+                <br />- Belum Bekerja <br />- Pelajar/Mahasiswa <br />- "-"
+                (strip tanpa tanda kutip)
+              </AccordionPanel>
+            </AccordionItem>
+          </Accordion>
+          <Heading size="md" mt={8} mb={4} fontWeight="bold">
             Unggah Berkas
           </Heading>
-          <Text fontSize="sm" my={2}>
-            Belum Tersedia.
-          </Text>
+          <Text>Belum Tersedia.</Text>
         </>
       )}
     </DashboardLayout>
