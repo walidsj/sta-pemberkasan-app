@@ -70,10 +70,13 @@ const FileUpload = () => {
           <Heading size="lg" mb={2} fontWeight="bold">
             {file.name}
           </Heading>
+
           <Box my={1}>
             <Badge colorScheme="yellow">{file.quantity}</Badge>
           </Box>
+
           <Box my={4}>{HTMLReactParser(file.description)}</Box>
+
           <Accordion borderColor="transparent" allowMultiple>
             <AccordionItem>
               <AccordionButton boxShadow="md" rounded="lg">
@@ -98,9 +101,11 @@ const FileUpload = () => {
               </AccordionPanel>
             </AccordionItem>
           </Accordion>
+
           <Heading size="md" fontWeight="bold" my={4}>
             Contoh Berkas:
           </Heading>
+
           <Flex direction="row">
             <Image
               shadow="lg"
@@ -131,40 +136,35 @@ const FileUpload = () => {
               key={imageIndex}
             />
           </Flex>
+
           <Heading size="md" fontWeight="bold" my={4}>
             FAQ
           </Heading>
-          <Accordion borderColor="transparent" allowToggle>
-            <AccordionItem>
-              <AccordionButton boxShadow="md" rounded="lg">
-                <Box flex="1" textAlign="left">
-                  1. Apa saja keperluan yang diperbolehkan dalam SKCK?
-                </Box>
-                <AccordionIcon />
-              </AccordionButton>
-              <AccordionPanel pb={4}>
-                Yang diperbolehkan adalah: <br />- Pengangkatan CPNS <br />-
-                Persyaratan Pengangkatan CPNS <br />- Syarat Pelengkap
-                Pengangkatan CPNS
-              </AccordionPanel>
-            </AccordionItem>
-            <AccordionItem>
-              <AccordionButton boxShadow="md" rounded="lg">
-                <Box flex="1" textAlign="left">
-                  2. Apa saja pekerjaan yang diperbolehkan dalam SKCK?
-                </Box>
-                <AccordionIcon />
-              </AccordionButton>
-              <AccordionPanel pb={4}>
-                Yang diperbolehkan adalah: <br />- Mahasiswa <br />- Mahasiswi{' '}
-                <br />- Belum Bekerja <br />- Pelajar/Mahasiswa <br />- "-"
-                (strip tanpa tanda kutip)
-              </AccordionPanel>
-            </AccordionItem>
-          </Accordion>
+
+          {file.faqs.length ? (
+            <Accordion borderColor="transparent" allowToggle>
+              {file.faqs.map(({ name, description }, key) => (
+                <AccordionItem key={key}>
+                  <AccordionButton boxShadow="md" rounded="lg">
+                    <Box flex="1" textAlign="left">
+                      {++key}. {name}
+                    </Box>
+                    <AccordionIcon />
+                  </AccordionButton>
+                  <AccordionPanel pb={4}>
+                    {HTMLReactParser(description)}
+                  </AccordionPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ) : (
+            <Text>Belum Tersedia.</Text>
+          )}
+
           <Heading size="md" mt={8} mb={4} fontWeight="bold">
             Unggah Berkas
           </Heading>
+
           <Text>Belum Tersedia.</Text>
         </>
       )}
