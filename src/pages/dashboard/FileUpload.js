@@ -108,7 +108,7 @@ const FileUpload = () => {
 
           <Box my={4}>{HTMLReactParser(file.description)}</Box>
 
-          <Accordion borderColor="transparent" allowMultiple>
+          <Accordion borderColor="transparent" mb={2} allowMultiple>
             <AccordionItem>
               <AccordionButton boxShadow="md" rounded="lg">
                 <Box flex="1" textAlign="left" fontWeight="bold">
