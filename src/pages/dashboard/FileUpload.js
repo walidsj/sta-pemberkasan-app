@@ -69,6 +69,8 @@ const FileUpload = () => {
   const [toggler, setToggler] = useState({ show: false, slide: 1 });
   const [imageIndex] = useState(0);
 
+  const [isAgree, setIsAgree] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -215,9 +217,9 @@ const FileUpload = () => {
               <AlertIcon />
               <Text>
                 Berkas yang telah diunggah <strong>tidak dapat diubah</strong>.
-                Berkas dapat diubah hanya jika berkas dinyatakan
-                ditolak/dikembalikan (karena tidak memenuhi ketentuan) oleh Tim
-                STA '18 <strong>setelah dilakukan proses verifikasi</strong>.
+                Berkas dapat diubah hanya jika dinyatakan ditolak/dikembalikan
+                (karena tidak memenuhi ketentuan) oleh Tim STA '18{' '}
+                <strong>setelah dilakukan proses verifikasi</strong>.
               </Text>
             </Alert>
 
@@ -265,7 +267,10 @@ const FileUpload = () => {
                 </Dropzone>
               </FormControl>
               <FormControl my={2.5}>
-                <Checkbox colorScheme="green">
+                <Checkbox
+                  colorScheme="green"
+                  onChange={() => setIsAgree(!isAgree)}
+                >
                   Saya telah mengisi formulir unggah berkas ini dengan benar.
                 </Checkbox>
               </FormControl>
@@ -276,6 +281,8 @@ const FileUpload = () => {
                   colorScheme="red"
                   boxShadow="lg"
                   rounded="xl"
+                  disabled={!isAgree}
+                  isLoading={isSubmitting}
                 >
                   Unggah
                 </Button>
