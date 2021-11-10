@@ -36,6 +36,7 @@ import ReactInputMask from 'react-input-mask';
 import { object, string } from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import PagePhotoSkeleton from '../../components/skeletons/PagePhotoSkeleton';
 
 const schema = object().shape({
   whatsapp: string().required('No. WhatsApp aktif harus diisi.'),
@@ -93,16 +94,7 @@ const FileUpload = () => {
 
       <BackButton to="/unggah-berkas" mb={3} />
 
-      {!file && (
-        <>
-          <Skeleton my={2} h={5} />
-          <SkeletonText my={2} noOfLines={4} spacing={4} />
-          <Flex direction="row" my={2}>
-            <Skeleton mr={2} h={36} w={20} />
-            <Skeleton ml={2} h={36} w={20} />
-          </Flex>
-        </>
-      )}
+      {!file && <PagePhotoSkeleton />}
 
       {file && (
         <>
