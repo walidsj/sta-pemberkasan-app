@@ -48,24 +48,34 @@ function UploadFileForm({ file }) {
   };
 
   const [selectedFile, setSelectedFile] = useState([]);
+  const [rejectedFile, setRejectedFile] = useState([]);
 
-  const { acceptedFiles, getRootProps, getInputProps, isDragActive } =
-    useDropzone({
-      onDrop: acceptedFiles => {
-        console.log(acceptedFiles);
-        setSelectedFile(
-          acceptedFiles.map(file =>
-            Object.assign(file, {
-              preview: URL.createObjectURL(file),
-            })
-          )
-        );
-      },
-      accept: 'image/jpeg, image/png, application/pdf',
-      multiple: false,
-      maxFiles: 1,
-      maxSize: 2000000,
-    });
+  const {
+    acceptedFiles,
+    fileRejections,
+    getRootProps,
+    getInputProps,
+    isDragActive,
+  } = useDropzone({
+    onDrop: acceptedFiles => {
+      console.log(acceptedFiles);
+      setSelectedFile(
+        acceptedFiles.map(file =>
+          Object.assign(file, {
+            preview: URL.createObjectURL(file),
+          })
+        )
+      );
+    },
+    onDropRejected: fileRejections => {
+      console.log(fileRejections);
+      setRejectedFile(fileRejections);
+    },
+    accept: 'image/jpeg, image/png, application/pdf',
+    multiple: false,
+    maxFiles: 1,
+    maxSize: 2000000,
+  });
 
   useEffect(
     () => () => {
@@ -180,7 +190,13 @@ function UploadFileForm({ file }) {
           <Box
             rounded="xl"
             cursor="pointer"
-            bg={selectedFile.length ? 'green.50' : 'gray.50'}
+            bg={
+              selectedFile.length
+                ? 'green.100'
+                : rejectedFile.length
+                ? 'red.400'
+                : 'gray.50'
+            }
             borderWidth={2}
             borderStyle="dashed"
             borderColor="gray.300"
@@ -201,6 +217,12 @@ function UploadFileForm({ file }) {
             <Box fontStyle="italic" fontSize="sm">
               {selectedFile.length
                 ? userFiles
+                : rejectedFile.length
+                ? rejectedFile.map(file => {
+                    return file.errors.map(err => {
+                      return err.message;
+                    });
+                  })
                 : 'Seret dan jatuhkan berkas Anda di sini, atau klik kotak ini.'}
             </Box>
           </Box>
