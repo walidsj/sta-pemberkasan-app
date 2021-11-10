@@ -111,18 +111,13 @@ function UploadFileForm({ file }) {
                 <Button
                   size="sm"
                   mr={2}
-                  zIndex={1000}
                   onClick={() => {
                     if (pageNumber > 1) setPageNumber(pageNumber - 1);
                   }}
                 >
                   Prev
                 </Button>
-                <Button
-                  size="sm"
-                  zIndex={1000}
-                  onClick={() => setPageNumber(pageNumber + 1)}
-                >
+                <Button size="sm" onClick={() => setPageNumber(pageNumber + 1)}>
                   Next
                 </Button>
               </>

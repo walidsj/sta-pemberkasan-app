@@ -153,7 +153,13 @@ const FileUpload = () => {
             <Text>Belum Tersedia.</Text>
           )}
 
-          <UploadFileForm file={file} />
+          {file.status ? (
+            <UploadFileForm file={file} />
+          ) : (
+            <Text fontWeight="bold" mt={6}>
+              Formulir unggah berkas belum dibuka.
+            </Text>
+          )}
         </>
       )}
     </DashboardLayout>
