@@ -11,8 +11,6 @@ import BackButton from '../../components/ui/BackButton';
 import HTMLReactParser from 'html-react-parser';
 import { Image } from '@chakra-ui/image';
 import FsLightbox from 'fslightbox-react';
-import { Skeleton, SkeletonText } from '@chakra-ui/skeleton';
-import { Input } from '@chakra-ui/input';
 import {
   Accordion,
   AccordionButton,
@@ -20,27 +18,8 @@ import {
   AccordionItem,
   AccordionPanel,
 } from '@chakra-ui/accordion';
-import {
-  FormControl,
-  FormErrorMessage,
-  FormHelperText,
-  FormLabel,
-} from '@chakra-ui/form-control';
-import { Checkbox } from '@chakra-ui/checkbox';
-import { Button } from '@chakra-ui/button';
-import { Alert, AlertIcon } from '@chakra-ui/alert';
-import Dropzone from 'react-dropzone';
-import Icon from '@chakra-ui/icon';
-import { FaFile } from 'react-icons/fa';
-import ReactInputMask from 'react-input-mask';
-import { object, string } from 'yup';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
 import PagePhotoSkeleton from '../../components/skeletons/PagePhotoSkeleton';
-
-const schema = object().shape({
-  whatsapp: string().required('No. WhatsApp aktif harus diisi.'),
-});
+import UploadFileForm from '../../components/forms/UploadFileForm';
 
 const FileUpload = () => {
   const user = useRecoilValue(userState);
@@ -69,24 +48,6 @@ const FileUpload = () => {
 
   const [toggler, setToggler] = useState({ show: false, slide: 1 });
   const [imageIndex] = useState(0);
-
-  const [isAgree, setIsAgree] = useState(false);
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    mode: 'onTouched',
-    resolver: yupResolver(schema),
-  });
-
-  const onSubmit = async values => {
-    swal({
-      title: 'Unggah berkas belum dibuka.',
-      icon: 'error',
-    });
-  };
 
   return (
     <DashboardLayout>
@@ -192,103 +153,7 @@ const FileUpload = () => {
             <Text>Belum Tersedia.</Text>
           )}
 
-          <Flex
-            direction="column"
-            bg="white"
-            shadow="md"
-            rounded="xl"
-            p={3}
-            mt={8}
-            mb={4}
-          >
-            <Heading size="md" mb={2.5}>
-              Unggah Berkas
-            </Heading>
-
-            <Alert status="warning" my={2.5} rounded="xl" shadow="md">
-              <AlertIcon />
-              <Text>
-                Berkas yang telah diunggah <strong>tidak dapat diubah</strong>.
-                Berkas dapat diubah hanya jika dinyatakan ditolak/dikembalikan
-                (karena tidak memenuhi ketentuan) oleh Tim STA '18{' '}
-                <strong>setelah dilakukan proses verifikasi</strong>.
-              </Text>
-            </Alert>
-
-            <Flex as="form" flexDir="column" onSubmit={handleSubmit(onSubmit)}>
-              <FormControl my={2.5} isRequired isInvalid={errors.whatsapp}>
-                <FormLabel>No. WhatsApp Aktif</FormLabel>
-                <Input
-                  {...register('whatsapp')}
-                  as={ReactInputMask}
-                  mask="+62 999-9999-99999"
-                  maskChar={null}
-                  rounded="xl"
-                  placeholder="No. WhatsApp Aktif"
-                />
-                <FormErrorMessage>{errors.whatsapp?.message}</FormErrorMessage>
-                <FormHelperText>
-                  No. WhatsApp aktif diperlukan untuk menerima pemberitahuan
-                  status berkas oleh Tim STA'18 dalam rangka mempermudah
-                  jalannya verifikasi berkas.
-                </FormHelperText>
-              </FormControl>
-              <FormControl my={2.5}>
-                <FormLabel>{file.name}</FormLabel>
-                <Dropzone onDrop={acceptedFiles => console.log(acceptedFiles)}>
-                  {({ getRootProps, getInputProps }) => (
-                    <Box
-                      rounded="xl"
-                      cursor="pointer"
-                      bg="gray.50"
-                      borderWidth={2}
-                      borderStyle="dashed"
-                      borderColor="gray.300"
-                      textAlign="center"
-                      p={3}
-                      {...getRootProps()}
-                    >
-                      <Input {...getInputProps()} />
-                      <Icon as={FaFile} color="red.700" fontSize={30} mb={2} />
-                      <Text fontStyle="italic" fontSize="sm">
-                        Seret dan jatuhkan berkas Anda di sini, atau klik kotak
-                        ini.
-                      </Text>
-                    </Box>
-                  )}
-                </Dropzone>
-                <FormHelperText>
-                  Berkas yang diunggah harus merupakan hasil pindai menggunakan
-                  mesin <i>scanner</i>,{' '}
-                  <strong>
-                    tidak boleh menggunakan aplikasi <i>scanner</i>
-                  </strong>{' '}
-                  di <i>smartphone</i>.
-                </FormHelperText>
-              </FormControl>
-              <FormControl my={2.5}>
-                <Checkbox
-                  colorScheme="green"
-                  onChange={() => setIsAgree(!isAgree)}
-                >
-                  Saya telah mengisi formulir unggah berkas ini dengan benar.
-                </Checkbox>
-              </FormControl>
-              <FormControl my={2.5}>
-                <Button
-                  w="full"
-                  type="submit"
-                  colorScheme="red"
-                  boxShadow="lg"
-                  rounded="xl"
-                  disabled={!isAgree}
-                  isLoading={isSubmitting}
-                >
-                  Unggah
-                </Button>
-              </FormControl>
-            </Flex>
-          </Flex>
+          <UploadFileForm file={file} />
         </>
       )}
     </DashboardLayout>
