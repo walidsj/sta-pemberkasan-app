@@ -265,6 +265,14 @@ const FileUpload = () => {
                     </Box>
                   )}
                 </Dropzone>
+                <FormHelperText>
+                  Berkas yang diunggah harus merupakan hasil pindai menggunakan
+                  mesin <i>scanner</i>,{' '}
+                  <strong>
+                    tidak boleh menggunakan aplikasi <i>scanner</i>
+                  </strong>{' '}
+                  di <i>smartphone</i>.
+                </FormHelperText>
               </FormControl>
               <FormControl my={2.5}>
                 <Checkbox
