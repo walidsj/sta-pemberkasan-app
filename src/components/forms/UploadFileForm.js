@@ -14,7 +14,7 @@ import Icon from '@chakra-ui/icon';
 import { FaFileUpload } from 'react-icons/fa';
 import ReactInputMask from 'react-input-mask';
 import { mixed, object, string } from 'yup';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useEffect, useState } from 'react';
 import swal from 'sweetalert';
@@ -24,7 +24,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/$
 
 const schema = object().shape({
   whatsapp: string().required('No. WhatsApp aktif harus diisi.'),
-  file: mixed().required('File harus dipilih.'),
+  file: mixed().required('Berkas harus dipilih.'),
 });
 
 function UploadFileForm({ file }) {
@@ -33,7 +33,7 @@ function UploadFileForm({ file }) {
   const {
     register,
     handleSubmit,
-    setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm({
     mode: 'onTouched',
@@ -41,10 +41,7 @@ function UploadFileForm({ file }) {
   });
 
   const onSubmit = async values => {
-    swal({
-      title: 'Unggah berkas belum dibuka.',
-      icon: 'error',
-    });
+    console.log(values);
   };
 
   const [selectedFile, setSelectedFile] = useState([]);
@@ -57,6 +54,10 @@ function UploadFileForm({ file }) {
     getInputProps,
     isDragActive,
   } = useDropzone({
+    accept: 'image/jpeg, image/png, application/pdf',
+    multiple: false,
+    maxFiles: 1,
+    maxSize: 2000000,
     onDrop: acceptedFiles => {
       console.log(acceptedFiles);
       setSelectedFile(
@@ -68,19 +69,13 @@ function UploadFileForm({ file }) {
       );
     },
     onDropRejected: fileRejections => {
-      console.log(fileRejections);
       setRejectedFile(fileRejections);
     },
-    accept: 'image/jpeg, image/png, application/pdf',
-    multiple: false,
-    maxFiles: 1,
-    maxSize: 2000000,
   });
 
   useEffect(
     () => () => {
-      // Make sure to revoke the data uris to avoid memory leaks
-      selectedFile.forEach(file => URL.revokeObjectURL(file.preview));
+      selectedFile.forEach(file => URL.revokeObjectURL(file.preview)); // Make sure to revoke the data uris to avoid memory leaks
     },
     [selectedFile]
   );
@@ -180,47 +175,66 @@ function UploadFileForm({ file }) {
             berkas.
           </FormHelperText>
         </FormControl>
-        <FormControl my={2.5} isInvalid={errors.file}>
+        <FormControl my={2.5} isRequired isInvalid={errors.file}>
           <FormLabel>{file.name}</FormLabel>
-          <Box
-            rounded="xl"
-            cursor="pointer"
-            bg={
-              selectedFile.length
-                ? 'green.100'
-                : rejectedFile.length
-                ? 'red.400'
-                : 'gray.50'
-            }
-            borderWidth={2}
-            borderStyle="dashed"
-            borderColor="gray.300"
-            textAlign="center"
-            p={3}
-            {...getRootProps()}
-          >
-            <Input
-              {...register('file')}
-              type="file"
-              name="file"
-              {...getInputProps()}
-            />
-            {!selectedFile.length && (
-              <Icon as={FaFileUpload} color="red.700" fontSize={30} mb={2} />
-            )}
+          <Controller
+            render={({ field: { onChange } }) => (
+              <Box
+                rounded="xl"
+                cursor="pointer"
+                bg={
+                  selectedFile.length
+                    ? 'green.100'
+                    : rejectedFile.length
+                    ? 'red.400'
+                    : 'gray.50'
+                }
+                borderWidth={2}
+                borderStyle="dashed"
+                borderColor="gray.300"
+                textAlign="center"
+                p={3}
+                {...getRootProps()}
+              >
+                <input type="file" {...getInputProps({ onChange })} />
+                {!selectedFile.length && (
+                  <Icon
+                    as={FaFileUpload}
+                    color="red.700"
+                    fontSize={30}
+                    mb={2}
+                  />
+                )}
 
-            <Box fontStyle="italic" fontSize="sm">
-              {selectedFile.length
-                ? userFiles
-                : rejectedFile.length
-                ? rejectedFile.map(file => {
-                    return file.errors.map(err => {
-                      return err.message;
-                    });
-                  })
-                : 'Seret dan jatuhkan berkas Anda di sini, atau klik kotak ini.'}
-            </Box>
-          </Box>
+                <Box fontStyle="italic" fontSize="sm">
+                  {selectedFile.length ? (
+                    userFiles
+                  ) : rejectedFile.length ? (
+                    rejectedFile.map(file => {
+                      return file.errors.map(err => {
+                        return err.message;
+                      });
+                    })
+                  ) : (
+                    <>
+                      Seret dan jatuhkan berkas Anda di sini, atau klik kotak
+                      ini.
+                      <Text fontSize="xs">
+                        <strong>Tipe Berkas:</strong> Gambar (.JPG, .JPEG,
+                        .PNG), Dokumen (.PDF)
+                        <br />
+                        <strong>Ukuran Maksimal:</strong> 2 MB
+                      </Text>
+                    </>
+                  )}
+                </Box>
+              </Box>
+            )}
+            name="file"
+            control={control}
+            defaultValue=""
+          />
+
           <FormErrorMessage>{errors.file?.message}</FormErrorMessage>
           <FormHelperText>
             Berkas yang diunggah harus merupakan hasil pindai menggunakan mesin{' '}
@@ -243,7 +257,14 @@ function UploadFileForm({ file }) {
             colorScheme="red"
             boxShadow="lg"
             rounded="xl"
-            disabled={!isAgree}
+            disabled={
+              isAgree &&
+              acceptedFiles.length &&
+              !fileRejections.length &&
+              !isDragActive
+                ? false
+                : true
+            }
             isLoading={isSubmitting}
           >
             Unggah
