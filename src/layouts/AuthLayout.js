@@ -57,7 +57,7 @@ const AuthLayout = ({ children }) => {
               <Flex color="white">
                 <Logo color="white" mb={3} height={10} />
                 <Flex flexDir="column">
-                  <Heading size="md">Situs STA'18</Heading>
+                  <Heading size="md">Siber STA'18</Heading>
                   <Text fontSize="xs">Tahun Angkatan 2018</Text>
                 </Flex>
               </Flex>
