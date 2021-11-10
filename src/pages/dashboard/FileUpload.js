@@ -153,7 +153,7 @@ const FileUpload = () => {
             <Text>Belum Tersedia.</Text>
           )}
 
-          {file.status ? (
+          {file.is_active ? (
             <UploadFileForm file={file} />
           ) : (
             <Text fontWeight="bold" mt={6}>
