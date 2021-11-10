@@ -74,12 +74,33 @@ const FileUpload = () => {
             <Badge colorScheme="yellow">{file.quantity}</Badge>
           </Box>
           <Box my={4}>{HTMLReactParser(file.description)}</Box>
-          <Box fontSize="sm" mb={4}>
-            {HTMLReactParser(file.detail)}
-          </Box>
-          <Text fontWeight="bold" my={4}>
+          <Accordion borderColor="transparent" allowMultiple>
+            <AccordionItem>
+              <AccordionButton boxShadow="md" rounded="lg">
+                <Box flex="1" textAlign="left" fontWeight="bold">
+                  Persyaratan
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+              <AccordionPanel pb={4}>
+                {HTMLReactParser(file.spesification)}
+              </AccordionPanel>
+            </AccordionItem>
+            <AccordionItem>
+              <AccordionButton boxShadow="md" rounded="lg">
+                <Box flex="1" textAlign="left" fontWeight="bold">
+                  Hal-Hal yang Harus Diperhatikan
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+              <AccordionPanel pb={4}>
+                {HTMLReactParser(file.detail)}
+              </AccordionPanel>
+            </AccordionItem>
+          </Accordion>
+          <Heading size="md" fontWeight="bold" my={4}>
             Contoh Berkas:
-          </Text>
+          </Heading>
           <Flex direction="row">
             <Image
               shadow="lg"
@@ -110,19 +131,17 @@ const FileUpload = () => {
               key={imageIndex}
             />
           </Flex>
-          <Text fontWeight="bold" my={4}>
-            FAQ {file.name}
-          </Text>
-          <Accordion allowToggle>
+          <Heading size="md" fontWeight="bold" my={4}>
+            FAQ
+          </Heading>
+          <Accordion borderColor="transparent" allowToggle>
             <AccordionItem>
-              <h2>
-                <AccordionButton>
-                  <Box flex="1" textAlign="left">
-                    1. Apa saja keperluan yang diperbolehkan dalam SKCK?
-                  </Box>
-                  <AccordionIcon />
-                </AccordionButton>
-              </h2>
+              <AccordionButton boxShadow="md" rounded="lg">
+                <Box flex="1" textAlign="left">
+                  1. Apa saja keperluan yang diperbolehkan dalam SKCK?
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
               <AccordionPanel pb={4}>
                 Yang diperbolehkan adalah: <br />- Pengangkatan CPNS <br />-
                 Persyaratan Pengangkatan CPNS <br />- Syarat Pelengkap
@@ -130,14 +149,12 @@ const FileUpload = () => {
               </AccordionPanel>
             </AccordionItem>
             <AccordionItem>
-              <h2>
-                <AccordionButton>
-                  <Box flex="1" textAlign="left">
-                    2. Apa saja pekerjaan yang diperbolehkan dalam SKCK?
-                  </Box>
-                  <AccordionIcon />
-                </AccordionButton>
-              </h2>
+              <AccordionButton boxShadow="md" rounded="lg">
+                <Box flex="1" textAlign="left">
+                  2. Apa saja pekerjaan yang diperbolehkan dalam SKCK?
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
               <AccordionPanel pb={4}>
                 Yang diperbolehkan adalah: <br />- Mahasiswa <br />- Mahasiswi{' '}
                 <br />- Belum Bekerja <br />- Pelajar/Mahasiswa <br />- "-"
