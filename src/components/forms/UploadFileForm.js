@@ -11,11 +11,7 @@ import { Button } from '@chakra-ui/button';
 import { Alert, AlertIcon } from '@chakra-ui/alert';
 import { useDropzone } from 'react-dropzone';
 import Icon from '@chakra-ui/icon';
-import {
-  FaCheckCircle,
-  FaFileInvoiceDollar,
-  FaFileUpload,
-} from 'react-icons/fa';
+import { FaFileDownload, FaFileUpload } from 'react-icons/fa';
 import ReactInputMask from 'react-input-mask';
 import { mixed, object, string } from 'yup';
 import { useForm } from 'react-hook-form';
@@ -180,53 +176,66 @@ function UploadFileForm({ file }) {
       {(fileInfo?.user_file?.is_locked || fileInfo?.user_file?.is_verified) && (
         <>
           {fileInfo?.user_file?.is_verified ? (
-            <>
-              <Alert status="success" my={2.5} rounded="xl" shadow="md">
-                <AlertIcon />
-                <Box>
-                  <Heading size="md" mb={1}>
-                    Berkas Sudah Diperiksa
-                  </Heading>
-                  <Text>
-                    <strong>Status:</strong> Terverifikasi
-                  </Text>
-                  <Text>
-                    <strong>Verifikator:</strong>{' '}
-                    {fileInfo?.user_file?.verificator?.name}
-                  </Text>
-                  <Box m={2} p={2} rounded="xl" fontSize="xx-small">
-                    <QRCode
-                      style={{ margin: '0 auto' }}
-                      bgColor="transparent"
-                      renderAs="svg"
-                      value={user.name}
-                      imageSettings={{
-                        src: '/images/basic.png',
-                        x: null,
-                        y: null,
-                        height: 24,
-                        width: 24,
-                      }}
-                    />
-                    Pindai untuk mendapatkan tautan berkas terverifikasi.
-                  </Box>
+            <Alert status="success" my={2.5} rounded="xl" shadow="md">
+              <AlertIcon />
+              <Box>
+                <Heading size="md" mb={1}>
+                  Berkas Sudah Diperiksa
+                </Heading>
+                <Text>
+                  <strong>Status:</strong> Terverifikasi
+                </Text>
+                <Text>
+                  <strong>Verifikator:</strong>{' '}
+                  {fileInfo?.user_file?.verificator?.name}
+                </Text>
+                <Box my={3} rounded="xl" fontSize="xx-small">
+                  <QRCode
+                    bgColor="transparent"
+                    renderAs="svg"
+                    value={fileInfo?.user_file?.file_url}
+                    imageSettings={{
+                      src: '/images/basic.png',
+                      x: null,
+                      y: null,
+                      height: 24,
+                      width: 24,
+                    }}
+                  />
+                  Pindai untuk mendapatkan berkas terverifikasi.
                 </Box>
-              </Alert>
-            </>
+                <Button
+                  as="a"
+                  size="sm"
+                  colorScheme="green"
+                  href={fileInfo?.user_file?.file_url}
+                  leftIcon={<FaFileDownload />}
+                >
+                  Unduh Berkas Terverifikasi
+                </Button>
+              </Box>
+            </Alert>
           ) : (
-            <>
-              <Alert status="warning" my={2.5} rounded="xl" shadow="md">
-                <AlertIcon />
-                <Box>
-                  <Heading size="md" mb={1}>
-                    Menunggu Verifikasi
-                  </Heading>
-                  <Text>
-                    <strong>Status:</strong> Belum Diperiksa
-                  </Text>
-                </Box>
-              </Alert>
-            </>
+            <Alert status="warning" my={2.5} rounded="xl" shadow="md">
+              <AlertIcon />
+              <Box>
+                <Heading size="md" mb={1}>
+                  Menunggu Verifikasi
+                </Heading>
+                <Text mb={2}>
+                  <strong>Status:</strong> Belum Diperiksa
+                </Text>
+                <Button
+                  as="a"
+                  size="sm"
+                  colorScheme="red"
+                  href={fileInfo.user_file.file_url}
+                  leftIcon={<FaFileDownload />}
+                >
+                  Unduh Berkas Terunggah
+                </Button>
+              </Box>
+            </Alert>
           )}
         </>
       )}
@@ -248,9 +257,18 @@ function UploadFileForm({ file }) {
                   <strong>Verifikator:</strong>{' '}
                   {fileInfo?.user_file?.verificator?.name}
                 </Text>
-                <Text>
+                <Text mb={3}>
                   <strong>Catatan:</strong> {fileInfo?.user_file?.message}
                 </Text>
+                <Button
+                  as="a"
+                  size="sm"
+                  colorScheme="red"
+                  href={fileInfo.user_file.file_url}
+                  leftIcon={<FaFileDownload />}
+                >
+                  Unduh Berkas Terunggah
+                </Button>
                 <Text fontStyle="italic" mt={3}>
                   Silakan ulangi pemberkasan "{fileInfo.name}" dengan mengunggah
                   berkas yang memenuhi ketentuan.
