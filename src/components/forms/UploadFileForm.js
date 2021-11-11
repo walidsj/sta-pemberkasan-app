@@ -365,7 +365,7 @@ function UploadFileForm({ file }) {
                     di <i>smartphone</i>.
                     <br />
                     2. Berkas yang diunggah terdiri atas {fileInfo.quantity},
-                    dijadikan dalam satu berkas dengan yang tipe tertera di atas
+                    dijadikan dalam satu berkas dengan tipe yang tertera di atas
                     (format penamaan tidak diatur).
                   </FormHelperText>
                 </FormControl>
