@@ -49,23 +49,32 @@ function UploadFileForm({ file }) {
   });
 
   const onSubmit = async values => {
-    const data = new FormData();
-    data.append('file', values.file);
-    data.append('whatsapp', values.whatsapp);
+    swal({
+      title: 'Apakah berkas yang Anda pilih sudah benar?',
+      icon: 'warning',
+      dangerMode: true,
+      buttons: ['Batal', 'Ya, Sudah Benar.'],
+    }).then(async value => {
+      if (value) {
+        const data = new FormData();
+        data.append('file', values.file);
+        data.append('whatsapp', values.whatsapp);
 
-    await userFilesService
-      .store(data, fileInfo.id, user.token, event => {
-        setProgress(Math.round((100 * event.loaded) / event.total));
-      })
-      .then(({ data, message }) => {
-        setProgress(0);
-        setFileInfo({ ...fileInfo, user_file: data });
-        return swal('Success!', message, 'success');
-      })
-      .catch(({ response }) => {
-        setProgress(0);
-        return swal('Failed', response.data.message, 'error');
-      });
+        await userFilesService
+          .store(data, fileInfo.id, user.token, event => {
+            setProgress(Math.round((100 * event.loaded) / event.total));
+          })
+          .then(({ data, message }) => {
+            setProgress(0);
+            setFileInfo({ ...fileInfo, user_file: data });
+            return swal('Success!', message, 'success');
+          })
+          .catch(({ response }) => {
+            setProgress(0);
+            return swal('Failed', response.data.message, 'error');
+          });
+      }
+    });
   };
 
   const [selectedFile, setSelectedFile] = useState([]);
