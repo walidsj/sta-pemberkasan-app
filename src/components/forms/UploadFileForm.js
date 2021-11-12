@@ -202,6 +202,9 @@ function UploadFileForm({ file }) {
                   <strong>Status:</strong> Terverifikasi/Diterima
                 </Text>
                 <Text>
+                  <strong>No. WhatsApp:</strong> {fileInfo?.user_file?.whatsapp}
+                </Text>
+                <Text>
                   <strong>Waktu Verifikasi:</strong>{' '}
                   {dayjs(fileInfo?.user_file?.verified_at).format(
                     'DD MMMM YYYY - HH:mm'
@@ -247,6 +250,8 @@ function UploadFileForm({ file }) {
                 <Text mb={2}>
                   <strong>Status:</strong> Belum Diperiksa
                   <br />
+                  <strong>No. WhatsApp:</strong> {fileInfo?.user_file?.whatsapp}
+                  <br />
                   <strong>Waktu Kunci Berkas:</strong>{' '}
                   {dayjs(fileInfo?.user_file?.locked_at).format(
                     'DD MMMM YYYY - HH:mm'
@@ -279,6 +284,9 @@ function UploadFileForm({ file }) {
                 </Heading>
                 <Text>
                   <strong>Status:</strong> Ditolak/Dikembalikan
+                </Text>
+                <Text>
+                  <strong>No. WhatsApp:</strong> {fileInfo?.user_file?.whatsapp}
                 </Text>
                 <Text>
                   <strong>Waktu Pemeriksaan:</strong>{' '}
