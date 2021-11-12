@@ -57,13 +57,13 @@ const ListComponent = () => {
         <Text>{quantity}</Text>
         <Box>
           {!user_file && <Badge colorScheme="gray">Belum Unggah</Badge>}
-          {user_file?.is_locked && !user_file?.is_checked && (
+          {user_file?.locked_at && !user_file?.checked_at && (
             <Badge colorScheme="yellow">Menunggu Verifikasi</Badge>
           )}
-          {user_file?.is_checked && !user_file?.is_verified && (
-            <Badge colorScheme="red">Dikembalikan/Ditolak</Badge>
+          {user_file?.checked_at && !user_file?.verified_at && (
+            <Badge colorScheme="red">Ditolak</Badge>
           )}
-          {user_file?.is_checked && user_file?.is_verified && (
+          {user_file?.checked_at && user_file?.verified_at && (
             <Badge colorScheme="green">Terverifikasi</Badge>
           )}
         </Box>

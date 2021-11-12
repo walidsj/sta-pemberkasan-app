@@ -25,6 +25,7 @@ import { userState } from '../../stores/user';
 import { useRecoilValue } from 'recoil';
 import { Progress } from '@chakra-ui/progress';
 import QRCode from 'qrcode.react';
+import dayjs from 'dayjs';
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 const schema = object().shape({
@@ -70,6 +71,7 @@ function UploadFileForm({ file }) {
             return swal('Success!', message, 'success');
           })
           .catch(({ response }) => {
+            setIsAgree(!isAgree);
             setProgress(0);
             return swal('Failed', response.data.message, 'error');
           });
@@ -187,9 +189,9 @@ function UploadFileForm({ file }) {
         Unggah Berkas
       </Heading>
 
-      {(fileInfo?.user_file?.is_locked || fileInfo?.user_file?.is_verified) && (
+      {(fileInfo?.user_file?.locked_at || fileInfo?.user_file?.verified_at) && (
         <>
-          {fileInfo?.user_file?.is_verified ? (
+          {fileInfo?.user_file?.verified_at ? (
             <Alert status="success" my={2.5} rounded="xl" shadow="md">
               <AlertIcon />
               <Box>
@@ -197,7 +199,13 @@ function UploadFileForm({ file }) {
                   Berkas Sudah Diperiksa
                 </Heading>
                 <Text>
-                  <strong>Status:</strong> Terverifikasi
+                  <strong>Status:</strong> Terverifikasi/Diterima
+                </Text>
+                <Text>
+                  <strong>Waktu Verifikasi:</strong>{' '}
+                  {dayjs(fileInfo?.user_file?.verified_at).format(
+                    'DD MMMM YYYY - HH:mm'
+                  )}
                 </Text>
                 <Text>
                   <strong>Verifikator:</strong>{' '}
@@ -238,6 +246,11 @@ function UploadFileForm({ file }) {
                 </Heading>
                 <Text mb={2}>
                   <strong>Status:</strong> Belum Diperiksa
+                  <br />
+                  <strong>Waktu Kunci Berkas:</strong>{' '}
+                  {dayjs(fileInfo?.user_file?.locked_at).format(
+                    'DD MMMM YYYY - HH:mm'
+                  )}
                 </Text>
                 <Button
                   as="a"
@@ -254,10 +267,10 @@ function UploadFileForm({ file }) {
         </>
       )}
 
-      {!fileInfo?.user_file?.is_locked && !fileInfo?.user_file?.is_verified && (
+      {!fileInfo?.user_file?.locked_at && !fileInfo?.user_file?.verified_at && (
         <>
-          {fileInfo?.user_file?.is_checked &&
-          !fileInfo?.user_file?.is_verified ? (
+          {fileInfo?.user_file?.checked_at &&
+          !fileInfo?.user_file?.verified_at ? (
             <Alert status="error" my={2.5} rounded="xl" shadow="md">
               <AlertIcon />
               <Box>
@@ -266,6 +279,12 @@ function UploadFileForm({ file }) {
                 </Heading>
                 <Text>
                   <strong>Status:</strong> Ditolak/Dikembalikan
+                </Text>
+                <Text>
+                  <strong>Waktu Pemeriksaan:</strong>{' '}
+                  {dayjs(fileInfo?.user_file?.checked_at).format(
+                    'DD MMMM YYYY - HH:mm'
+                  )}
                 </Text>
                 <Text>
                   <strong>Verifikator:</strong>{' '}
