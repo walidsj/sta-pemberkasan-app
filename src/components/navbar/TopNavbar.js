@@ -135,11 +135,10 @@ const TopNavbar = () => {
               >
                 <Icon as={FaFileUpload} fontSize="md" />
                 <Text fontSize="xs" textAlign="center">
-                  Unggah
                   <Text as="span" display={{ base: 'none', sm: 'inline' }}>
-                    {' '}
-                    Berkas
+                    Unggah{' '}
                   </Text>
+                  Berkas
                 </Text>
               </Flex>
             </NavLink>
