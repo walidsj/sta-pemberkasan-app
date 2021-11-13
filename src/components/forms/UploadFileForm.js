@@ -423,9 +423,11 @@ function UploadFileForm({ file }) {
                     </strong>{' '}
                     di <i>smartphone</i>.
                     <br />
-                    2. Berkas yang diunggah terdiri atas {fileInfo.quantity},
-                    dijadikan dalam satu berkas dengan tipe yang tertera di atas
-                    (format penamaan tidak diatur).
+                    2. KHUSUS <strong>Pas Foto</strong>, berkas yang diunggah
+                    merupakan berkas <i>softfile</i> pas foto secara langsung,
+                    bukan hasil pindai. 3. Berkas yang diunggah terdiri atas{' '}
+                    {fileInfo.quantity}, dijadikan dalam satu berkas dengan tipe
+                    yang tertera di atas (format penamaan tidak diatur).
                   </FormHelperText>
                 </FormControl>
                 <FormControl my={2.5}>
