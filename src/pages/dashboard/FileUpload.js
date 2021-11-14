@@ -20,6 +20,7 @@ import {
 } from '@chakra-ui/accordion';
 import PagePhotoSkeleton from '../../components/skeletons/PagePhotoSkeleton';
 import UploadFileForm from '../../components/forms/UploadFileForm';
+import _ from 'lodash';
 
 const FileUpload = () => {
   const user = useRecoilValue(userState);
@@ -154,7 +155,9 @@ const FileUpload = () => {
                 file.example2,
                 file.example3,
                 file.example4,
-              ]}
+              ].map(val => {
+                return val !== null;
+              })}
               slide={toggler.slide}
               key={imageIndex}
             />
