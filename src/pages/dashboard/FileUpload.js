@@ -121,9 +121,40 @@ const FileUpload = () => {
                 setToggler({ ...toggler, show: !toggler.show, slide: 2 })
               }
             />
+            {file?.example3 && (
+              <Image
+                shadow="lg"
+                cursor="pointer"
+                src={file.example3}
+                maxH={36}
+                m={2}
+                rounded="xl"
+                onClick={() =>
+                  setToggler({ ...toggler, show: !toggler.show, slide: 3 })
+                }
+              />
+            )}
+            {file?.example4 && (
+              <Image
+                shadow="lg"
+                cursor="pointer"
+                src={file.example4}
+                maxH={36}
+                m={2}
+                rounded="xl"
+                onClick={() =>
+                  setToggler({ ...toggler, show: !toggler.show, slide: 4 })
+                }
+              />
+            )}
             <FsLightbox
               toggler={toggler.show}
-              sources={[file.example1, file.example2]}
+              sources={[
+                file.example1,
+                file.example2,
+                file?.example3 || null,
+                file?.example4 || null,
+              ]}
               slide={toggler.slide}
               key={imageIndex}
             />
