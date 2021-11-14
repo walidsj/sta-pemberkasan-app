@@ -104,7 +104,7 @@ const FileUpload = () => {
               shadow="lg"
               cursor="pointer"
               src={file.example1}
-              maxH={36}
+              maxH={28}
               m={2}
               rounded="xl"
               onClick={() =>
@@ -115,7 +115,7 @@ const FileUpload = () => {
               shadow="lg"
               cursor="pointer"
               src={file.example2}
-              maxH={36}
+              maxH={28}
               m={2}
               rounded="xl"
               onClick={() =>
@@ -127,7 +127,7 @@ const FileUpload = () => {
                 shadow="lg"
                 cursor="pointer"
                 src={file.example3}
-                maxH={36}
+                maxH={28}
                 m={2}
                 rounded="xl"
                 onClick={() =>
@@ -140,7 +140,7 @@ const FileUpload = () => {
                 shadow="lg"
                 cursor="pointer"
                 src={file.example4}
-                maxH={36}
+                maxH={28}
                 m={2}
                 rounded="xl"
                 onClick={() =>
