@@ -26,6 +26,7 @@ import { useRecoilValue } from 'recoil';
 import { Progress } from '@chakra-ui/progress';
 import QRCode from 'qrcode.react';
 import dayjs from 'dayjs';
+import HTMLReactParser from 'html-react-parser';
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 const schema = object().shape({
@@ -414,18 +415,9 @@ function UploadFileForm({ file }) {
                   </Box>
                   <FormErrorMessage>{errors.file?.message}</FormErrorMessage>
                   <FormHelperText>
-                    <strong>Ketentuan unggah berkas:</strong>
+                    <strong>KETENTUAN UNGGAH BERKAS:</strong>
                     <br />
-                    1. Berkas yang diunggah harus merupakan hasil pindai
-                    menggunakan mesin <i>scanner</i>,{' '}
-                    <strong>
-                      tidak boleh menggunakan aplikasi <i>scanner</i>
-                    </strong>{' '}
-                    di <i>smartphone</i>.
-                    <br />
-                    2. Berkas yang diunggah terdiri atas {fileInfo.quantity},
-                    dijadikan dalam satu berkas dengan tipe yang tertera di atas
-                    (format penamaan tidak diatur).
+                    {HTMLReactParser(fileInfo.guide)}
                   </FormHelperText>
                 </FormControl>
                 <FormControl my={2.5}>
