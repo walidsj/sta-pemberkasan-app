@@ -152,8 +152,8 @@ const FileUpload = () => {
               sources={[
                 file.example1,
                 file.example2,
-                file?.example3 || null,
-                file?.example4 || null,
+                file.example3,
+                file.example4,
               ]}
               slide={toggler.slide}
               key={imageIndex}
