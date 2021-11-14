@@ -156,7 +156,8 @@ const FileUpload = () => {
                 file.example3,
                 file.example4,
               ].map(val => {
-                return val !== null;
+                if (val) return true;
+                return false;
               })}
               slide={toggler.slide}
               key={imageIndex}
