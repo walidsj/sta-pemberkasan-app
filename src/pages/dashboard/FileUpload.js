@@ -155,7 +155,7 @@ const FileUpload = () => {
                 file.example2,
                 file.example3,
                 file.example4,
-              ].map(val => {
+              ].filter(val => {
                 if (val) return true;
                 return false;
               })}
