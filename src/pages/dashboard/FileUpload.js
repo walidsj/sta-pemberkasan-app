@@ -105,7 +105,7 @@ const FileUpload = () => {
               cursor="pointer"
               src={file.example1}
               maxH={28}
-              m={2}
+              m={1}
               rounded="xl"
               onClick={() =>
                 setToggler({ ...toggler, show: !toggler.show, slide: 1 })
@@ -116,7 +116,7 @@ const FileUpload = () => {
               cursor="pointer"
               src={file.example2}
               maxH={28}
-              m={2}
+              m={1}
               rounded="xl"
               onClick={() =>
                 setToggler({ ...toggler, show: !toggler.show, slide: 2 })
@@ -128,7 +128,7 @@ const FileUpload = () => {
                 cursor="pointer"
                 src={file.example3}
                 maxH={28}
-                m={2}
+                m={1}
                 rounded="xl"
                 onClick={() =>
                   setToggler({ ...toggler, show: !toggler.show, slide: 3 })
@@ -141,7 +141,7 @@ const FileUpload = () => {
                 cursor="pointer"
                 src={file.example4}
                 maxH={28}
-                m={2}
+                m={1}
                 rounded="xl"
                 onClick={() =>
                   setToggler({ ...toggler, show: !toggler.show, slide: 4 })
@@ -154,7 +154,7 @@ const FileUpload = () => {
                 cursor="pointer"
                 src={file.example5}
                 maxH={28}
-                m={2}
+                m={1}
                 rounded="xl"
                 onClick={() =>
                   setToggler({ ...toggler, show: !toggler.show, slide: 5 })
