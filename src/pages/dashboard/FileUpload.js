@@ -148,6 +148,19 @@ const FileUpload = () => {
                 }
               />
             )}
+            {file?.example5 && (
+              <Image
+                shadow="lg"
+                cursor="pointer"
+                src={file.example5}
+                maxH={28}
+                m={2}
+                rounded="xl"
+                onClick={() =>
+                  setToggler({ ...toggler, show: !toggler.show, slide: 5 })
+                }
+              />
+            )}
             <FsLightbox
               toggler={toggler.show}
               sources={[
@@ -155,6 +168,7 @@ const FileUpload = () => {
                 file.example2,
                 file.example3,
                 file.example4,
+                file.example5,
               ].filter(val => {
                 if (val) return true;
                 return false;
