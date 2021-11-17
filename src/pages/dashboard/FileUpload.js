@@ -111,17 +111,19 @@ const FileUpload = () => {
                 setToggler({ ...toggler, show: !toggler.show, slide: 1 })
               }
             />
-            <Image
-              shadow="lg"
-              cursor="pointer"
-              src={file.example2}
-              maxH={28}
-              m={1}
-              rounded="xl"
-              onClick={() =>
-                setToggler({ ...toggler, show: !toggler.show, slide: 2 })
-              }
-            />
+            {file?.example2 && (
+              <Image
+                shadow="lg"
+                cursor="pointer"
+                src={file.example2}
+                maxH={28}
+                m={1}
+                rounded="xl"
+                onClick={() =>
+                  setToggler({ ...toggler, show: !toggler.show, slide: 2 })
+                }
+              />
+            )}
             {file?.example3 && (
               <Image
                 shadow="lg"
